@@ -1,109 +1,166 @@
+import chalk from 'chalk';
 import { runPowerShell, runTask } from '../utils/helpers.js';
+import { createRegistrySnapshot } from '../utils/backup.js';
 
-export async function runSlopRemoval() {
-    return runTask('Removing Windows Slop (AI, Telemetry, Bing)', async () => {
-        const script = `
-            $registryPaths = @(
-                # Copilot and AI Features (including Windows Recall, Click to Do & Copilot Key)
-                @{ Path = "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot"; Name = "TurnOffWindowsCopilot"; Value = 1; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot"; Name = "TurnOffWindowsCopilot"; Value = 1; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows AI"; Name = "DisableAIDataAnalysis"; Value = 1; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Windows AI"; Name = "DisableAIDataAnalysis"; Value = 1; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows AI"; Name = "DisableClickToDo"; Value = 1; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Windows AI"; Name = "DisableClickToDo"; Value = 1; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"; Name = "ClickToDo"; Value = 0; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows AI"; Name = "DisableRecallSnapshots"; Value = 1; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Windows AI"; Name = "DisableRecallSnapshots"; Value = 1; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Recall"; Name = "DisableRecall"; Value = 1; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Recall"; Name = "DisableRecall"; Value = 1; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"; Name = "ShowCopilotButton"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"; Name = "CopilotEnabled"; Value = 0; Type = "DWord" },
-                
-                # Start Menu Web Search, Bing, & Recommendations / Account Badging
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search"; Name = "BingSearchEnabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer"; Name = "DisableSearchBoxSuggestions"; Value = 1; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search"; Name = "CortanaConsent"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings"; Name = "IsDynamicSearchBoxEnabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search"; Name = "EnableSearchHighlights"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"; Name = "Start_AccountNotifications"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"; Name = "ShowRecommendations"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"; Name = "Start_IrisRecommendations"; Value = 0; Type = "DWord" },
-                
-                # Telemetry & Diagnostic Data
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection"; Name = "AllowTelemetry"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy"; Name = "TailoredExperiencesWithDiagnosticDataEnabled"; Value = 0; Type = "DWord" },
-                
-                # Cloud Bloatware & Spotlight / Lockscreen / Settings Recommendations
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent"; Name = "DisableWindowsConsumerFeatures"; Value = 1; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "SilentInstalledAppsEnabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "SystemPaneSuggestionsEnabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "SoftLandingEnabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "RotatingLockScreenEnabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "RotatingLockScreenOverlayEnabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "SubscribedContent-310093Enabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "SubscribedContent-338387Enabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "SubscribedContent-338388Enabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "SubscribedContent-338389Enabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "SubscribedContent-338393Enabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "SubscribedContent-353636Enabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "SubscribedContent-353694Enabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"; Name = "SubscribedContent-353696Enabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement"; Name = "ScoobeSystemSettingEnabled"; Value = 0; Type = "DWord" },
-                
-                # Desktop Windows Spotlight Icon ("Learn about this picture" bloat)
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel"; Name = "{2cc5ca98-6485-489a-920e-b3e88a6ccce3}"; Value = 1; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Personalization"; Name = "NoSpotlightOnDesktop"; Value = 1; Type = "DWord" },
+export const SLOP_REGISTRY_ENTRIES = [
+    // Copilot & Windows AI Features (Windows 11 24H2 / 25H2 / 26H2: Recall, Click to Do, Copilot Key)
+    { category: 'AI & Copilot', path: 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot', name: 'TurnOffWindowsCopilot', value: 1, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot', name: 'TurnOffWindowsCopilot', value: 1, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows AI', name: 'DisableAIDataAnalysis', value: 1, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\Windows AI', name: 'DisableAIDataAnalysis', value: 1, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows AI', name: 'DisableClickToDo', value: 1, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\Windows AI', name: 'DisableClickToDo', value: 1, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced', name: 'ClickToDo', value: 0, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows AI', name: 'DisableRecallSnapshots', value: 1, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\Windows AI', name: 'DisableRecallSnapshots', value: 1, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows AI', name: 'AllowRecallEnablement', value: 0, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows AI', name: 'TurnOffSavingSnapshots', value: 1, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\Windows AI', name: 'TurnOffSavingSnapshots', value: 1, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Recall', name: 'DisableRecall', value: 1, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\Recall', name: 'DisableRecall', value: 1, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced', name: 'ShowCopilotButton', value: 0, type: 'DWord' },
+    { category: 'AI & Copilot', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced', name: 'CopilotEnabled', value: 0, type: 'DWord' },
 
-                # File Explorer Promotions / Sync Notifications
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"; Name = "ShowSyncProviderNotifications"; Value = 0; Type = "DWord" },
+    // Win 11 25H2/26H2 Inbox App AI Hooks (Notepad Cowriter/Rewrite & Paint Cocreator/Generative Fill)
+    { category: '25H2/26H2 App AI', path: 'HKLM:\\SOFTWARE\\Policies\\WindowsNotepad', name: 'DisableAIFeatures', value: 1, type: 'DWord' },
+    { category: '25H2/26H2 App AI', path: 'HKCU:\\Software\\Policies\\WindowsNotepad', name: 'DisableAIFeatures', value: 1, type: 'DWord' },
+    { category: '25H2/26H2 App AI', path: 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint', name: 'DisableCocreator', value: 1, type: 'DWord' },
+    { category: '25H2/26H2 App AI', path: 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint', name: 'DisableImageCreator', value: 1, type: 'DWord' },
+    { category: '25H2/26H2 App AI', path: 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint', name: 'DisableGenerativeFill', value: 1, type: 'DWord' },
+    { category: '25H2/26H2 App AI', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint', name: 'DisableCocreator', value: 1, type: 'DWord' },
+    { category: '25H2/26H2 App AI', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint', name: 'DisableImageCreator', value: 1, type: 'DWord' },
+    { category: '25H2/26H2 App AI', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Paint', name: 'DisableGenerativeFill', value: 1, type: 'DWord' },
 
-                # Microsoft Edge Slop (Copilot Sidebar, Background Running, Startup Boost, Shopping)
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge"; Name = "HubsSidebarEnabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge"; Name = "ShowAIFeatures"; Value = 0; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge"; Name = "EdgeShoppingAssistantEnabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge"; Name = "PersonalizationReportingEnabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge"; Name = "BackgroundModeEnabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge"; Name = "StartupBoostEnabled"; Value = 0; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge"; Name = "HideFirstRunExperience"; Value = 1; Type = "DWord" },
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge"; Name = "ShowCopilotButton"; Value = 0; Type = "DWord" },
+    // Start Menu Web Search, Bing, & Recommendations / Account Badging
+    { category: 'Search & Start', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search', name: 'BingSearchEnabled', value: 0, type: 'DWord' },
+    { category: 'Search & Start', path: 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer', name: 'DisableSearchBoxSuggestions', value: 1, type: 'DWord' },
+    { category: 'Search & Start', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer', name: 'DisableAccountNotifications', value: 1, type: 'DWord' },
+    { category: 'Search & Start', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search', name: 'CortanaConsent', value: 0, type: 'DWord' },
+    { category: 'Search & Start', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings', name: 'IsDynamicSearchBoxEnabled', value: 0, type: 'DWord' },
+    { category: 'Search & Start', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search', name: 'EnableSearchHighlights', value: 0, type: 'DWord' },
+    { category: 'Search & Start', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced', name: 'Start_AccountNotifications', value: 0, type: 'DWord' },
+    { category: 'Search & Start', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced', name: 'ShowRecommendations', value: 0, type: 'DWord' },
+    { category: 'Search & Start', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced', name: 'Start_IrisRecommendations', value: 0, type: 'DWord' },
 
-                # Game DVR / Background Capture Overhead
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR"; Name = "AllowGameDVR"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\System\\GameConfigStore"; Name = "GameDVR_Enabled"; Value = 0; Type = "DWord" },
+    // Telemetry & Diagnostic Data
+    { category: 'Telemetry', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection', name: 'AllowTelemetry', value: 0, type: 'DWord' },
+    { category: 'Telemetry', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy', name: 'TailoredExperiencesWithDiagnosticDataEnabled', value: 0, type: 'DWord' },
 
-                # Advertising ID
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo"; Name = "Enabled"; Value = 0; Type = "DWord" },
-                
-                # Feedback & Diagnostics
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection"; Name = "DoNotShowFeedbackNotifications"; Value = 1; Type = "DWord" },
-                
-                # News & Interests (Widgets) & Taskbar Slop (Widgets, Chat/Meet icons)
-                @{ Path = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh"; Name = "AllowNewsAndInterests"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"; Name = "TaskbarDa"; Value = 0; Type = "DWord" },
-                @{ Path = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"; Name = "TaskbarMn"; Value = 0; Type = "DWord" }
-            )
+    // Cloud Bloatware & Spotlight / Lockscreen / Settings Recommendations
+    { category: 'Cloud & Spotlight', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent', name: 'DisableWindowsConsumerFeatures', value: 1, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'SilentInstalledAppsEnabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'SystemPaneSuggestionsEnabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'SoftLandingEnabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'RotatingLockScreenEnabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'RotatingLockScreenOverlayEnabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'SubscribedContent-310093Enabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'SubscribedContent-338387Enabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'SubscribedContent-338388Enabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'SubscribedContent-338389Enabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'SubscribedContent-338393Enabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'SubscribedContent-353636Enabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'SubscribedContent-353694Enabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager', name: 'SubscribedContent-353696Enabled', value: 0, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement', name: 'ScoobeSystemSettingEnabled', value: 0, type: 'DWord' },
 
-            foreach ($reg in $registryPaths) {
-                if (-not (Test-Path $reg.Path)) {
-                    New-Item -Path $reg.Path -Force | Out-Null
-                }
-                Set-ItemProperty -Path $reg.Path -Name $reg.Name -Value $reg.Value -Type $reg.Type -Force
-                Write-Host "  Set $($reg.Name) to $($reg.Value) in $($reg.Path)"
-            }
+    // Desktop Windows Spotlight Icon ("Learn about this picture" bloat)
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel', name: '{2cc5ca98-6485-489a-920e-b3e88a6ccce3}', value: 1, type: 'DWord' },
+    { category: 'Cloud & Spotlight', path: 'HKCU:\\Software\\Policies\\Microsoft\\Windows\\Personalization', name: 'NoSpotlightOnDesktop', value: 1, type: 'DWord' },
 
-            # Disable Connected User Experiences & Telemetry Services
-            $telemetryServices = @("DiagTrack", "dmwappushservice")
-            foreach ($svc in $telemetryServices) {
-                $service = Get-Service -Name $svc -ErrorAction SilentlyContinue
-                if ($service) {
-                    Stop-Service -Name $svc -Force -ErrorAction SilentlyContinue
-                    Set-Service -Name $svc -StartupType Disabled -ErrorAction SilentlyContinue
-                    Write-Host "  Disabled Telemetry Service: $svc"
-                }
-            }
-        `;
-        await runPowerShell(script);
-        return { message: 'AI, Bing search, diagnostic telemetry, Edge/Explorer ads, lockscreen promos, and telemetry services disabled.' };
-    });
+    // File Explorer Promotions / Sync Notifications
+    { category: 'Explorer', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced', name: 'ShowSyncProviderNotifications', value: 0, type: 'DWord' },
+
+    // Microsoft Edge Slop (Copilot Sidebar, Background Running, Startup Boost, Shopping)
+    { category: 'Edge', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge', name: 'HubsSidebarEnabled', value: 0, type: 'DWord' },
+    { category: 'Edge', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge', name: 'ShowAIFeatures', value: 0, type: 'DWord' },
+    { category: 'Edge', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge', name: 'EdgeShoppingAssistantEnabled', value: 0, type: 'DWord' },
+    { category: 'Edge', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge', name: 'PersonalizationReportingEnabled', value: 0, type: 'DWord' },
+    { category: 'Edge', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge', name: 'BackgroundModeEnabled', value: 0, type: 'DWord' },
+    { category: 'Edge', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge', name: 'StartupBoostEnabled', value: 0, type: 'DWord' },
+    { category: 'Edge', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge', name: 'HideFirstRunExperience', value: 1, type: 'DWord' },
+    { category: 'Edge', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge', name: 'ShowCopilotButton', value: 0, type: 'DWord' },
+
+    // Game DVR / Background Capture Overhead
+    { category: 'Gaming & Ads', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR', name: 'AllowGameDVR', value: 0, type: 'DWord' },
+    { category: 'Gaming & Ads', path: 'HKCU:\\System\\GameConfigStore', name: 'GameDVR_Enabled', value: 0, type: 'DWord' },
+
+    // Advertising ID
+    { category: 'Gaming & Ads', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo', name: 'Enabled', value: 0, type: 'DWord' },
+
+    // Feedback & Diagnostics
+    { category: 'Telemetry', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection', name: 'DoNotShowFeedbackNotifications', value: 1, type: 'DWord' },
+
+    // News & Interests (Widgets) & Taskbar Slop (Widgets, Chat/Meet icons)
+    { category: 'Taskbar & Widgets', path: 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh', name: 'AllowNewsAndInterests', value: 0, type: 'DWord' },
+    { category: 'Taskbar & Widgets', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced', name: 'TaskbarDa', value: 0, type: 'DWord' },
+    { category: 'Taskbar & Widgets', path: 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced', name: 'TaskbarMn', value: 0, type: 'DWord' },
+];
+
+export const TELEMETRY_SERVICES = ['DiagTrack', 'dmwappushservice'];
+
+function psEscape(str) {
+    return String(str).replace(/"/g, '`"');
 }
 
+export function buildSlopRemovalScript(entries = SLOP_REGISTRY_ENTRIES, services = TELEMETRY_SERVICES) {
+    const regLines = entries
+        .map((e) => `@{ Path = "${psEscape(e.path)}"; Name = "${psEscape(e.name)}"; Value = ${e.value}; Type = "${psEscape(e.type)}" }`)
+        .join(',\n                ');
+
+    const svcList = services.map((s) => `"${psEscape(s)}"`).join(', ');
+
+    return `
+        $registryPaths = @(
+                ${regLines}
+        )
+
+        foreach ($reg in $registryPaths) {
+            if (-not (Test-Path $reg.Path)) {
+                New-Item -Path $reg.Path -Force | Out-Null
+            }
+            Set-ItemProperty -Path $reg.Path -Name $reg.Name -Value $reg.Value -Type $reg.Type -Force
+            Write-Host "  Set $($reg.Name) to $($reg.Value) in $($reg.Path)"
+        }
+
+        # Disable Connected User Experiences & Telemetry Services
+        $telemetryServices = @(${svcList})
+        foreach ($svc in $telemetryServices) {
+            $service = Get-Service -Name $svc -ErrorAction SilentlyContinue
+            if ($service) {
+                Stop-Service -Name $svc -Force -ErrorAction SilentlyContinue
+                Set-Service -Name $svc -StartupType Disabled -ErrorAction SilentlyContinue
+                Write-Host "  Disabled Telemetry Service: $svc"
+            }
+        }
+    `;
+}
+
+export async function runSlopRemoval(argv = {}) {
+    return runTask('Removing Windows Slop (AI, Telemetry, Bing, 25H2/26H2)', async () => {
+        const uniqueKeyPaths = SLOP_REGISTRY_ENTRIES.map((e) => e.path);
+
+        if (argv.dryRun) {
+            const snapPreview = await createRegistrySnapshot(uniqueKeyPaths, { reason: 'slop', dryRun: true });
+            const byCategory = new Map();
+            for (const entry of SLOP_REGISTRY_ENTRIES) {
+                byCategory.set(entry.category, (byCategory.get(entry.category) || 0) + 1);
+            }
+            console.log(chalk.cyan(`  [DRY-RUN] Would snapshot ${snapPreview.keys.length} unique registry key(s) into %LOCALAPPDATA%\\winslopr-backups\\`));
+            console.log(chalk.cyan(`  [DRY-RUN] Would apply ${SLOP_REGISTRY_ENTRIES.length} registry policies across ${byCategory.size} categories:`));
+            for (const [cat, count] of byCategory.entries()) {
+                console.log(chalk.gray(`    - ${cat}: ${count} value(s)`));
+            }
+            console.log(chalk.cyan(`  [DRY-RUN] Would stop & disable telemetry services: ${TELEMETRY_SERVICES.join(', ')}`));
+            return { message: `[DRY-RUN] Previewed ${SLOP_REGISTRY_ENTRIES.length} slop policies & ${TELEMETRY_SERVICES.length} services (no changes made).` };
+        }
+
+        const snapshot = await createRegistrySnapshot(uniqueKeyPaths, { reason: 'slop' });
+        if (snapshot.timestamp) {
+            console.log(chalk.gray(`  Registry backup saved: ${snapshot.timestamp} (${snapshot.exportedCount} key(s) exported, restore via: winslopr --restore ${snapshot.timestamp})`));
+        }
+
+        const script = buildSlopRemovalScript();
+        await runPowerShell(script);
+        return { message: 'AI (Copilot/Recall/Notepad/Paint), Bing search, diagnostic telemetry, Edge/Explorer ads, and telemetry services disabled.' };
+    });
+}

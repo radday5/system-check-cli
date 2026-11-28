@@ -1,7 +1,7 @@
 {
   "name": "winslopr",
-  "version": "26.9.1",
-  "description": "A Node.js tool for removing Windows slop and system maintenance.",
+  "version": "26.10.0",
+  "description": "A Node.js tool for removing Windows slop, running read-only SMART/AI/system diagnostics, and automating safe system maintenance.",
   "main": "index.js",
   "type": "module",
   "bin": {
@@ -17,7 +17,8 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/*.test.js",
+    "check": "node --check index.js && node --check src/utils/cli.js && node --check src/utils/backup.js && node --check src/utils/config.js && node --check src/utils/helpers.js && node --check src/tasks/slop.js && node --check src/tasks/systemInfo.js && node --check src/tasks/updates.js && node --check src/tasks/cleanup.js && node --check src/tasks/cuttingEdge.js && node --check src/tasks/maintenance.js && node --check src/tasks/network.js && node --check src/tasks/doctor.js",
     "start:install": "npm run startup:install",
     "start:uninstall": "npm run startup:uninstall",
     "startup:install": "powershell.exe -ExecutionPolicy Bypass -File ./scripts/manage-startup.ps1 -Action install",
@@ -27,7 +28,10 @@
     "cli",
     "system",
     "maintenance",
-    "windows"
+    "windows",
+    "debloat",
+    "doctor",
+    "smart"
   ],
   "author": "",
   "license": "ISC",

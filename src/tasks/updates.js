@@ -1,9 +1,38 @@
 import chalk from 'chalk';
 import inquirer from 'inquirer';
-import { runPowerShell, runCommand, runTask } from '../utils/helpers.js';
+import { runPowerShell, runCommand, runTask, writeLog } from '../utils/helpers.js';
 
-export async function runWindowsUpdates(argv) {
+export const WINDOWS_UPDATE_INSTALL_SCRIPT = `
+    $updateSession = New-Object -ComObject Microsoft.Update.Session
+    $updateSearcher = $updateSession.CreateUpdateSearcher()
+    $searchResult = $updateSearcher.Search("IsInstalled=0 and Type='Software' and IsHidden=0")
+    if ($searchResult.Updates.Count -gt 0) {
+        foreach ($update in $searchResult.Updates) {
+            if (-not $update.EulaAccepted) {
+                $update.AcceptEula()
+            }
+        }
+        $downloader = $updateSession.CreateUpdateDownloader()
+        $downloader.Updates = $searchResult.Updates
+        Write-Host "Downloading updates..."
+        $downloader.Download()
+        
+        $installer = $updateSession.CreateUpdateInstaller()
+        $installer.Updates = $searchResult.Updates
+        Write-Host "Installing updates..."
+        $installResult = $installer.Install()
+        Write-Host "Installation Result Code: $($installResult.ResultCode)"
+        if ($installResult.RebootRequired) { Write-Host "REBOOT_REQUIRED" }
+    }
+`;
+
+export async function runWindowsUpdates(argv = {}) {
     return runTask('Checking & Installing Windows Updates', async () => {
+        if (argv.dryRun) {
+            console.log(chalk.cyan('  [DRY-RUN] Would search Microsoft Update for pending software updates, accept pending EULAs (AcceptEula()), and download/install approved updates.'));
+            return { message: '[DRY-RUN] Windows Update check & install previewed (no changes made).' };
+        }
+
         const checkScript = `
             $updateSession = New-Object -ComObject Microsoft.Update.Session
             $updateSearcher = $updateSession.CreateUpdateSearcher()
@@ -39,26 +68,8 @@ export async function runWindowsUpdates(argv) {
 
             if (confirm) {
                 console.log(chalk.yellow('  Downloading and installing updates... (This may take a while)'));
-                const installScript = `
-                    $updateSession = New-Object -ComObject Microsoft.Update.Session
-                    $updateSearcher = $updateSession.CreateUpdateSearcher()
-                    $searchResult = $updateSearcher.Search("IsInstalled=0 and Type='Software' and IsHidden=0")
-                    if ($searchResult.Updates.Count -gt 0) {
-                        $downloader = $updateSession.CreateUpdateDownloader()
-                        $downloader.Updates = $searchResult.Updates
-                        Write-Host "Downloading updates..."
-                        $downloader.Download()
-                        
-                        $installer = $updateSession.CreateUpdateInstaller()
-                        $installer.Updates = $searchResult.Updates
-                        Write-Host "Installing updates..."
-                        $installResult = $installer.Install()
-                        Write-Host "Installation Result Code: $($installResult.ResultCode)"
-                        if ($installResult.RebootRequired) { Write-Host "REBOOT_REQUIRED" }
-                    }
-                `;
                 try {
-                    const { stdout } = await runPowerShell(installScript);
+                    const { stdout } = await runPowerShell(WINDOWS_UPDATE_INSTALL_SCRIPT);
                     if (stdout.includes('REBOOT_REQUIRED')) {
                         console.log(chalk.bold.red('\n  *** REBOOT REQUIRED to complete updates ***'));
                     }
@@ -73,13 +84,19 @@ export async function runWindowsUpdates(argv) {
     });
 }
 
-export async function runWingetUpdates(argv) {
+export async function runWingetUpdates(argv = {}) {
     return runTask('Updating Winget Software', async () => {
         try {
             await runCommand('winget', ['--version']);
         } catch (error) {
             await writeLog('Winget is not installed or not in PATH. Skipping Winget updates.', 'INFO');
             return { message: 'Winget is not installed (skipped).' };
+        }
+
+        if (argv.dryRun) {
+            console.log(chalk.cyan('  [DRY-RUN] Would run: winget source update'));
+            console.log(chalk.cyan('  [DRY-RUN] Would run: winget upgrade --all --silent --disable-interactivity --accept-source-agreements --accept-package-agreements'));
+            return { message: '[DRY-RUN] Winget upgrade previewed (no packages modified).' };
         }
 
         try {
@@ -136,13 +153,18 @@ export async function runWingetUpdates(argv) {
     });
 }
 
-export async function runChocoUpdates(argv) {
+export async function runChocoUpdates(argv = {}) {
     return runTask('Updating Chocolatey Software', async () => {
         try {
             await runCommand('choco', ['--version']);
         } catch (error) {
             await writeLog('Chocolatey is not installed or not in PATH. Skipping Chocolatey updates.', 'INFO');
             return { message: 'Chocolatey is not installed (skipped).' };
+        }
+
+        if (argv.dryRun) {
+            console.log(chalk.cyan('  [DRY-RUN] Would check `choco outdated` and run: choco upgrade all -y'));
+            return { message: '[DRY-RUN] Chocolatey upgrade previewed (no packages modified).' };
         }
 
         let stdout = '';

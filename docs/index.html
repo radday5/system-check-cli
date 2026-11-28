@@ -3,48 +3,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+
   <!-- SEO Meta Tags -->
-  <title>Winslopr | Automated Windows Slop Remover & System Optimizer</title>
-  <meta name="description" content="Winslopr is a powerful, interactive command-line tool built to remove Windows slop (bloatware, AI Recall, Copilot, telemetry), optimize startup boot speed under 5s, and run regular system upgrades.">
-  <meta name="keywords" content="winslopr, windows bloatware remover, remove copilot, windows telemetry blocker, windos recall disable, cleanup temp files, winget update cli, system-check-cli">
+  <title>Winslopr v26.10.0 | Automated Windows Slop Remover &amp; System Optimizer</title>
+  <meta name="description" content="Winslopr v26.10.0 is an open-source Windows 10 &amp; 11 (25H2/26H2) maintenance CLI. Remove Recall, Copilot, Paint/Notepad AI &amp; telemetry, run --doctor NVMe/GPU/Ollama/Docker audits, preview with --dry-run, and roll back safely with --restore.">
+  <meta name="keywords" content="winslopr, windows bloatware remover, remove copilot, windows telemetry blocker, windows recall disable, windows 11 25h2, windows 11 26h2, nvme smart health, winget update cli, system-check-cli">
   <meta name="author" content="radday5">
-  
+  <link rel="canonical" href="https://radday5.github.io/system-check-cli/">
+
   <!-- OpenGraph Card (Social Media SEO) -->
-  <meta property="og:title" content="Winslopr - Windows Slop Remover">
-  <meta property="og:description" content="Clean your system, boost startup boot time under 5 seconds, disable tracking and bloatware, and auto-upgrade programs with a single command.">
+  <meta property="og:title" content="Winslopr v26.10.0 — Windows Slop Remover &amp; Health Audit CLI">
+  <meta property="og:description" content="Disable Recall, Copilot &amp; Win 11 25H2/26H2 AI bloat, run --doctor NVMe/GPU/Ollama diagnostics, preview with --dry-run, and auto-snapshot registry changes with --restore.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://raw.githubusercontent.com/radday5/system-check-cli/master/docs/showcase.png">
-  
-  <!-- Favicon / Styling Resources -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧹</text></svg>">
+  <meta property="og:url" content="https://radday5.github.io/system-check-cli/">
+  <meta property="og:site_name" content="Winslopr">
+  <meta property="og:image" content="https://radday5.github.io/system-check-cli/showcase.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Winslopr v26.10.0 CLI dashboard running --doctor health audit on Windows 11 26H2">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Winslopr v26.10.0 — Windows Slop Remover &amp; Health Audit CLI">
+  <meta name="twitter:description" content="Clean Windows 11 25H2/26H2 bloat, run --doctor NVMe/GPU/Ollama/Docker checks, simulate with --dry-run, and revert anytime via --restore.">
+  <meta name="twitter:image" content="https://radday5.github.io/system-check-cli/showcase.png">
+
+  <!-- Favicon & Fonts -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
-  
+
   <link rel="stylesheet" href="styles.css">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Winslopr",
+    "alternateName": "system-check-cli",
+    "softwareVersion": "26.10.0",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "url": "https://radday5.github.io/system-check-cli/",
+    "downloadUrl": "https://github.com/radday5/system-check-cli",
+    "codeRepository": "https://github.com/radday5/system-check-cli",
+    "image": "https://radday5.github.io/system-check-cli/showcase.png",
+    "license": "https://opensource.org/licenses/ISC",
+    "description": "Open-source Windows 10 & 11 (25H2/26H2) maintenance and debloat CLI featuring Smart-Throttling, --doctor hardware/NVMe/GPU/Ollama/Docker diagnostics, --dry-run simulation, and automatic registry snapshot --restore rollback.",
+    "author": {
+      "@type": "Person",
+      "name": "radday5",
+      "url": "https://github.com/radday5"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 </head>
 <body>
 
   <!-- Navigation Bar -->
   <header class="navbar" id="site-header">
     <div class="nav-container">
-      <a href="#" class="brand-logo" id="nav-brand-logo">
-        <span class="logo-icon">🧹</span>
-        <span class="logo-text">Winslopr</span>
-      </a>
-      <nav class="nav-links" id="main-navigation">
+      <div class="brand-group">
+        <a href="#home" class="brand-logo" id="nav-brand-logo">
+          <img src="favicon.svg" alt="" class="logo-icon" width="30" height="30">
+          <span class="logo-text">Winslopr</span>
+        </a>
+        <a href="#changelog" class="nav-version-pill" aria-label="View v26.10.0 changelog">v26.10.0</a>
+      </div>
+
+      <nav class="nav-links" id="main-navigation" aria-label="Primary navigation">
         <a href="#features" class="nav-item">Features</a>
         <a href="#smart-throttle" class="nav-item">Smart-Throttling</a>
+        <a href="#config-builder" class="nav-item">Config Builder</a>
+        <a href="#safety" class="nav-item">Safety</a>
+        <a href="#changelog" class="nav-item">Changelog</a>
         <a href="#usage" class="nav-item">CLI Reference</a>
         <a href="https://github.com/radday5/system-check-cli" target="_blank" rel="noopener noreferrer" class="github-button" id="nav-github-btn">
-          <svg class="github-icon" viewBox="0 0 16 16" fill="currentColor">
+          <svg class="github-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
           </svg>
           Star on GitHub
         </a>
       </nav>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
     </div>
+
+    <!-- Responsive Mobile Navigation Drawer -->
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation">
+      <a href="#features" class="nav-item">Features</a>
+      <a href="#smart-throttle" class="nav-item">Smart-Throttling</a>
+      <a href="#config-builder" class="nav-item">Interactive Config Builder</a>
+      <a href="#safety" class="nav-item">Safety &amp; Rollback</a>
+      <a href="#changelog" class="nav-item">What's New (v26.10.0)</a>
+      <a href="#usage" class="nav-item">CLI Reference</a>
+      <a href="https://github.com/radday5/system-check-cli" target="_blank" rel="noopener noreferrer" class="github-button">
+        <svg class="github-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+        </svg>
+        Star on GitHub
+      </a>
+    </nav>
   </header>
 
   <main>
@@ -52,27 +130,58 @@
     <section class="hero" id="home">
       <div class="hero-glow primary-glow"></div>
       <div class="hero-glow secondary-glow"></div>
-      
+
       <div class="hero-container">
         <div class="hero-content">
           <div class="badge-container">
-            <span class="hero-badge">Windows 10 / 11 Utility</span>
+            <span class="hero-badge release-pill"><span class="pulse-dot" aria-hidden="true"></span>v26.10.0 Release</span>
+            <span class="hero-badge">Win 11 25H2 / 26H2 Ready</span>
           </div>
           <h1 class="hero-title">
             Take Back Control of Your <span class="gradient-text">Windows PC</span>
           </h1>
           <p class="hero-subtitle">
-            Say goodbye to <strong>Windows Slop</strong>. Eliminate telemetry tracking, remove heavy AI bloatware like Recall & Copilot, safely clean temp cache, and optimize system startup processes for speeds under <strong>5 seconds</strong>.
+            Say goodbye to <strong>Windows Slop</strong>. Disable Recall, Copilot, Paint/Notepad AI &amp; telemetry, run <code>--doctor</code> NVMe/GPU/Ollama health audits, preview edits with <code>--dry-run</code>, and keep boot maintenance under <strong>5 seconds</strong>.
           </p>
-          
-          <!-- Direct Installer Copy Block -->
+
+          <!-- Multi-Method Install Switcher -->
           <div class="installer-wrapper">
+            <div class="installer-tabs" role="tablist" aria-label="Installation methods">
+              <button
+                type="button"
+                class="installer-tab-btn active"
+                role="tab"
+                id="install-tab-npx"
+                aria-selected="true"
+                data-install-prompt="PS&gt;"
+                data-install-cmd="npx github:radday5/system-check-cli"
+              >npx (GitHub)</button>
+              <button
+                type="button"
+                class="installer-tab-btn"
+                role="tab"
+                id="install-tab-clone"
+                aria-selected="false"
+                data-install-prompt="PS&gt;"
+                data-install-cmd="git clone https://github.com/radday5/system-check-cli.git &amp;&amp; cd system-check-cli &amp;&amp; npm install &amp;&amp; npm link"
+              >git clone + npm link</button>
+              <button
+                type="button"
+                class="installer-tab-btn"
+                role="tab"
+                id="install-tab-pwsh"
+                aria-selected="false"
+                data-install-prompt="PS&gt;"
+                data-install-cmd="Start-Process powershell -Verb RunAs -ArgumentList '-NoExit','-Command','npx github:radday5/system-check-cli'"
+              >PowerShell Quickstart</button>
+            </div>
+
             <div class="installer-bar" id="install-command-bar">
-              <span class="shell-prompt">powershell -c</span>
-              <code class="install-code" id="cmd-text">npx winslopr</code>
-              <button class="copy-btn" id="copy-installer-btn" aria-label="Copy installation command">
+              <span class="shell-prompt" id="install-shell-prompt">PS&gt;</span>
+              <code class="install-code" id="cmd-text">npx github:radday5/system-check-cli</code>
+              <button type="button" class="copy-btn" id="copy-installer-btn" aria-label="Copy installation command">
                 <span class="copy-text" id="copy-btn-text">Copy</span>
-                <span class="copy-icon" id="copy-btn-icon">
+                <span class="copy-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -80,31 +189,45 @@
                 </span>
               </button>
             </div>
-            <p class="install-subtext">💡 Requires <strong>Node.js (v20+)</strong> and terminal run as <strong>Administrator</strong>. See <a href="#usage" class="prereq-link" onclick="document.getElementById('tab-prereqs').click();">Prerequisites</a>.</p>
+            <p class="install-subtext">
+              Requires <strong>Node.js (v20+)</strong>. Maintenance tasks require <strong>Administrator</strong>; read-only <code>--doctor</code> and <code>-i</code> run without elevation. See <a href="#usage" class="prereq-link" data-open-tab="tab-prereqs">Prerequisites</a>.
+            </p>
           </div>
 
           <div class="hero-actions">
-            <a href="#features" class="btn btn-primary">Explore Features</a>
+            <a href="#config-builder" class="btn btn-primary">Build Custom Config</a>
+            <a href="#features" class="btn btn-secondary">Explore Features</a>
             <a href="https://github.com/radday5/system-check-cli" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View Repository</a>
           </div>
         </div>
 
-        <!-- Animated Terminal Block -->
+        <!-- Interactive Terminal Demo Switcher -->
         <div class="terminal-container" id="terminal-simulator-block">
           <div class="terminal-header">
-            <div class="terminal-buttons">
-              <span class="terminal-dot close"></span>
-              <span class="terminal-dot minimize"></span>
-              <span class="terminal-dot maximize"></span>
+            <div class="terminal-header-left">
+              <div class="terminal-buttons" aria-hidden="true">
+                <span class="terminal-dot close"></span>
+                <span class="terminal-dot minimize"></span>
+                <span class="terminal-dot maximize"></span>
+              </div>
+              <span class="terminal-title" id="terminal-window-title">PowerShell — Winslopr v26.10.0</span>
             </div>
-            <span class="terminal-title">Administrator: PowerShell (Winslopr CLI)</span>
+            <div class="terminal-controls">
+              <button type="button" class="term-ctrl-btn" id="term-pause-btn" aria-pressed="false">Pause</button>
+              <button type="button" class="term-ctrl-btn" id="term-replay-btn">Replay</button>
+            </div>
           </div>
-          <div class="terminal-body" id="terminal-body-stream">
-            <div class="terminal-line"><span class="term-prompt">PS C:\Windows\system32&gt;</span> <span class="term-typed">npx winslopr</span></div>
-            <div class="terminal-loader" id="terminal-playback">
-              <!-- Animated sequence will be generated and run via JS here -->
-              <span class="terminal-cursor">|</span>
-            </div>
+
+          <div class="terminal-scenario-bar" role="tablist" aria-label="Terminal demo scenarios">
+            <button type="button" class="scenario-tab active" role="tab" aria-selected="true" data-scenario="doctor">--doctor</button>
+            <button type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario="silent">-s -y</button>
+            <button type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario="clean">clean</button>
+            <button type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario="dryrun">--dry-run</button>
+          </div>
+
+          <div class="terminal-body" id="terminal-body-stream" aria-live="polite">
+            <div class="terminal-line"><span class="term-prompt">PS C:\Users\Admin&gt;</span> <span class="term-typed" id="term-typed-cmd">npx github:radday5/system-check-cli --doctor</span></div>
+            <div class="terminal-loader" id="terminal-playback"></div>
           </div>
         </div>
       </div>
@@ -114,45 +237,45 @@
     <section class="features" id="features">
       <div class="section-container">
         <div class="section-header">
-          <h2 class="section-title">Clean Windows. Remove Bloat. <span class="gradient-text">Boost Boot Speeds.</span></h2>
-          <p class="section-subtitle">Winslopr consolidates multiple heavy utility jobs into a single clean CLI dashboard while safeguarding sensitive Windows libraries.</p>
+          <h2 class="section-title">Clean Windows. Audit Hardware. <span class="gradient-text">Boost Boot Speeds.</span></h2>
+          <p class="section-subtitle">Winslopr v26.10.0 unifies Windows 11 25H2/26H2 debloating, AI-workstation diagnostics, and automated software upkeep behind a single auditable CLI.</p>
         </div>
-        
+
         <div class="grid-features">
-          <div class="feature-card animate-hover">
-            <div class="feature-icon bg-rose">🧹</div>
-            <h3 class="feature-card-title">Slop Removal (24H2 Ready)</h3>
-            <p class="feature-card-text">Disables <strong>Copilot</strong>, <strong>Recall & Snapshots</strong>, and <strong>Click-to-Do</strong>. Suppresses Edge silent background processes (saving ~500MB RAM), removes desktop Spotlight trash icons, and blocks telemetry.</p>
+          <div class="feature-card">
+            <div class="feature-icon bg-rose" aria-hidden="true">🧹</div>
+            <h3 class="feature-card-title">Slop Removal (Win 11 25H2/26H2 Ready)</h3>
+            <p class="feature-card-text">Disables <strong>Copilot</strong>, <strong>Recall &amp; Snapshots</strong>, <strong>Click-to-Do</strong>, <strong>Notepad AI/Cowriter</strong>, <strong>Paint Cocreator &amp; Generative Fill</strong>, and <strong>Explorer AI Actions</strong>. Silences Edge background RAM (~500MB saved) and DiagTrack telemetry.</p>
           </div>
 
-          <div class="feature-card animate-hover">
-            <div class="feature-icon bg-cyan">⚡</div>
+          <div class="feature-card">
+            <div class="feature-icon bg-purple" aria-hidden="true">🩺</div>
+            <h3 class="feature-card-title">Doctor Audit &amp; AI Workstation Checks</h3>
+            <p class="feature-card-text">Run read-only <code>--doctor</code> (no Admin required) for a 0–100 health score covering pending reboots, BSOD minidumps, Defender/Firewall, <strong>NVMe/SATA SMART wear &amp; errors</strong>, <strong>per-GPU NVIDIA/CUDA VRAM &amp; temps</strong>, local <strong>Ollama (:11434)</strong>, and <strong>Docker/WSL2</strong>.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon bg-emerald" aria-hidden="true">🚀</div>
+            <h3 class="feature-card-title">Cutting-Edge &amp; Performance</h3>
+            <p class="feature-card-text">Restores Windows 11 <strong>Classic Full Context Menus</strong>, bypasses <strong>Multimedia Network Throttling</strong> (including unsigned <code>0xFFFFFFFF</code> detection), tunes TCP Auto-Tuning &amp; ECN, and manages HAGS &amp; DirectStorage.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon bg-cyan" aria-hidden="true">⚡</div>
             <h3 class="feature-card-title">Smart Startup Optimization</h3>
-            <p class="feature-card-text">Ensures your computer boots in <strong>under 5 seconds</strong> by throttling disk scans (SFC, DISM) and drive optimizations to run at controlled intervals instead of hogging boot resources daily.</p>
+            <p class="feature-card-text">Keeps startup maintenance under <strong>5 seconds</strong> by tracking each task's last run in <code>winslopr-state.json</code> so heavy SFC, DISM, and update jobs only run when their configured interval elapses.</p>
           </div>
 
-          <div class="feature-card animate-hover">
-            <div class="feature-icon bg-emerald">🚀</div>
-            <h3 class="feature-card-title">Cutting-Edge & Performance</h3>
-            <p class="feature-card-text">Brings back Windows 11 <strong>Classic Full Context Menus</strong> (no more "Show more options"), bypasses <strong>Multimedia Network Throttling</strong> for gaming, and toggles HAGS & DirectStorage.</p>
-          </div>
-
-          <div class="feature-card animate-hover">
-            <div class="feature-icon bg-blue">🔄</div>
+          <div class="feature-card">
+            <div class="feature-icon bg-blue" aria-hidden="true">🔄</div>
             <h3 class="feature-card-title">Aggregated Software Upgrades</h3>
-            <p class="feature-card-text">Maintains your system securely by executing all available core updates from <strong>Windows Update</strong>, <strong>Winget</strong>, and <strong>Chocolatey</strong> simultaneously.</p>
+            <p class="feature-card-text">Executes available upgrades across <strong>Windows Update</strong> (with automatic EULA acceptance), <strong>Winget</strong>, and <strong>Chocolatey</strong> in one pass, gracefully skipping any package manager not installed.</p>
           </div>
 
-          <div class="feature-card animate-hover">
-            <div class="feature-icon bg-purple">🛠️</div>
-            <h3 class="feature-card-title">System Health & Diagnostics</h3>
-            <p class="feature-card-text">Provides <strong>Multi-GPU</strong> telemetry with dedicated VRAM detection, color-coded drive health, and automated SFC & DISM Component Store repairs.</p>
-          </div>
-
-          <div class="feature-card animate-hover">
-            <div class="feature-icon bg-teal">🧼</div>
-            <h3 class="feature-card-title">Deep Temp & Cache Cleanup</h3>
-            <p class="feature-card-text">Purges Windows Temp, Explorer thumbnail cache, DirectX shaders, crash dumps, Windows Update download staging, and empties the Recycle Bin safely.</p>
+          <div class="feature-card">
+            <div class="feature-icon bg-teal" aria-hidden="true">🧼</div>
+            <h3 class="feature-card-title">Deep Cleanup &amp; Protected Logs</h3>
+            <p class="feature-card-text">Purges Temp folders, DirectX shader caches, Explorer thumbnails, crash dumps, Windows Update staging, and the Recycle Bin while preserving critical <code>CBS.log</code> and DISM diagnostic logs.</p>
           </div>
         </div>
       </div>
@@ -168,23 +291,23 @@
             </div>
             <h2 class="section-title text-left">Startup shouldn't take <span class="gradient-text-alt">30 minutes.</span></h2>
             <p class="section-subtitle text-left">
-              Running heavy disk tools, full scans, and package queries on <em>every single boot</em> ruins system performance. 
+              Running heavy disk tools, full scans, and package queries on <em>every single boot</em> ruins system responsiveness.
             </p>
             <p class="throttle-desc">
-              Winslopr uses an intelligent persistent state file (<code>winslopr-state.json</code>) to monitor exactly when tasks last succeeded. If a task isn't due yet, it skips it instantly, allowing a rapid boot.
+              Winslopr uses a persistent state file (<code>%LOCALAPPDATA%\winslopr-state.json</code>) to track when each task last succeeded. Tasks that aren't due yet skip instantly in silent mode.
             </p>
             <div class="throttle-feature-list">
               <div class="throttle-li">
-                <span class="li-icon">✓</span>
-                <span class="li-text"><strong>Non-interactive Mode:</strong> Set it to run in Windows Task Scheduler and let it manage maintenance silently in the background.</span>
+                <span class="li-icon" aria-hidden="true">✓</span>
+                <span class="li-text"><strong>Non-interactive Mode:</strong> Schedule <code>-s -y</code> in Windows Task Scheduler and let Winslopr maintain your machine silently on logon.</span>
               </div>
               <div class="throttle-li">
-                <span class="li-icon">✓</span>
-                <span class="li-text"><strong>Smart Skip:</strong> Tasks like SFC / DISM run only once every 14 days by default.</span>
+                <span class="li-icon" aria-hidden="true">✓</span>
+                <span class="li-text"><strong>Smart Skip:</strong> Heavy repairs like <code>sfc</code> and <code>dism</code> run at most once every 14 days by default.</span>
               </div>
               <div class="throttle-li">
-                <span class="li-icon">✓</span>
-                <span class="li-text"><strong>Bypass Switch:</strong> Force override intervals easily during active sessions using the <code>--force</code> or <code>-f</code> flags.</span>
+                <span class="li-icon" aria-hidden="true">✓</span>
+                <span class="li-text"><strong>Clean Override Switches:</strong> Use <code>--force</code> (<code>-f</code>) to bypass intervals and update timestamps, or <code>--no-throttle</code> to skip both reading and writing state.</span>
               </div>
             </div>
           </div>
@@ -192,44 +315,46 @@
           <!-- Interactive Search & Table -->
           <div class="throttle-table-panel glass-card">
             <div class="table-header-controls">
-              <h3 class="table-card-title">Task Intervals Explorer</h3>
+              <div>
+                <h3 class="table-card-title">Task Intervals Explorer</h3>
+                <p class="table-result-count" id="throttle-result-count">Showing 15 of 15 tasks</p>
+              </div>
               <div class="search-box-wrapper">
-                <input type="text" id="throttle-search" placeholder="Search tasks (e.g. sfc, winget)..." aria-label="Search system tasks">
+                <input type="text" id="throttle-search" placeholder="Search tasks (e.g. sfc, winget, optimize)..." aria-label="Search system tasks">
               </div>
             </div>
-            
+
             <div class="table-wrapper">
               <table class="throttle-table" id="tasks-table">
                 <thead>
                   <tr>
                     <th>Key</th>
                     <th>Task Name</th>
-                    <th>Runs At Most Once Every</th>
+                    <th>Default Interval</th>
                   </tr>
                 </thead>
                 <tbody id="tasks-table-body">
-                  <!-- JS will dynamically populate rows for smooth interactions, fallback to basic static items for accessibility -->
-                  <tr data-keys="slop windows telemetry bloatware recall copilot bing search highlights chat widgets">
+                  <tr data-keys="slop windows telemetry bloatware recall copilot bing search highlights chat widgets notepad paint ai debloat">
                     <td><code>slop</code></td>
-                    <td>Remove Windows Slop (AI, Telemetry, Bing, Widgets, Chat)</td>
-                    <td><span class="status-badge instant">Every single run</span></td>
+                    <td>Remove Windows Slop (AI, Recall, Telemetry, Bing)</td>
+                    <td><span class="status-badge instant">Every run</span></td>
                   </tr>
-                  <tr data-keys="hwinfo hardware system cpu gpu ram motherboard disk specs">
+                  <tr data-keys="hwinfo hardware system cpu gpu ram motherboard disk nvme smart specs sysinfo">
                     <td><code>hwInfo</code></td>
-                    <td>Gather Hardware & OS Information</td>
-                    <td><span class="status-badge instant">Every single run</span></td>
+                    <td>Gather Hardware, NVMe SMART &amp; GPU Diagnostics</td>
+                    <td><span class="status-badge instant">Every run</span></td>
                   </tr>
                   <tr data-keys="dns flush resolver cache ipconfig">
                     <td><code>dns</code></td>
                     <td>Flush DNS Cache</td>
-                    <td><span class="status-badge instant">Every single run</span></td>
+                    <td><span class="status-badge instant">Every run</span></td>
                   </tr>
-                  <tr data-keys="cleanup temp files cache system user folders">
+                  <tr data-keys="cleanup temp files cache system user folders clean cleanit">
                     <td><code>cleanup</code></td>
-                    <td>Clean Temporary Files</td>
+                    <td>Clean Temporary Files &amp; Shader Caches</td>
                     <td><span class="status-badge days">1 day</span></td>
                   </tr>
-                  <tr data-keys="recyclebin empty bin space trash">
+                  <tr data-keys="recyclebin empty bin space trash clean cleanit">
                     <td><code>recyclebin</code></td>
                     <td>Empty Recycle Bin</td>
                     <td><span class="status-badge days">1 day</span></td>
@@ -244,19 +369,19 @@
                     <td>Update Chocolatey Software</td>
                     <td><span class="status-badge days">3 days</span></td>
                   </tr>
-                  <tr data-keys="cuttingedge hags game mode performance xbox sudo features">
+                  <tr data-keys="cuttingedge hags game mode performance xbox sudo features tweaks gaming context menu">
                     <td><code>cuttingEdge</code></td>
                     <td>Windows 11 Cutting-Edge Enhancements</td>
                     <td><span class="status-badge days">3 days</span></td>
                   </tr>
-                  <tr data-keys="winupdate windows updates check patch critical scans install">
+                  <tr data-keys="winupdate windows updates check patch critical scans install eula">
                     <td><code>winUpdate</code></td>
-                    <td>Check & Install Windows Updates</td>
+                    <td>Check &amp; Install Windows Updates</td>
                     <td><span class="status-badge weeks">7 days</span></td>
                   </tr>
-                  <tr data-keys="network repair reset winsock adapter ip configuration">
+                  <tr data-keys="network repair reset winsock adapter ip configuration net">
                     <td><code>network</code></td>
-                    <td>Repair Network Stack & Reset Adapters</td>
+                    <td>Repair Network Stack &amp; Reset Adapters</td>
                     <td><span class="status-badge weeks">7 days</span></td>
                   </tr>
                   <tr data-keys="sfc system file checker scannow repair integrity corrupt">
@@ -269,9 +394,9 @@
                     <td>Check DISM Health</td>
                     <td><span class="status-badge month">14 days</span></td>
                   </tr>
-                  <tr data-keys="diskcleanup powershell windows storage clean space cache error">
+                  <tr data-keys="diskcleanup powershell windows storage clean space cache cleanit">
                     <td><code>diskcleanup</code></td>
-                    <td>Run Windows Disk Cleanup (PowerShell)</td>
+                    <td>Run Windows Disk Cleanup (PowerShell) <span class="default-tag">opt-in</span></td>
                     <td><span class="status-badge month">14 days</span></td>
                   </tr>
                   <tr data-keys="wucleanup windows update download cache junk space">
@@ -281,13 +406,228 @@
                   </tr>
                   <tr data-keys="optimize drive defrag trim ssd hdd optimization defragmentation">
                     <td><code>optimize</code></td>
-                    <td>Optimize All Fixed Drives (Trim/Defrag)</td>
+                    <td>Optimize All Fixed Drives (Trim/Defrag) <span class="default-tag">opt-in</span></td>
                     <td><span class="status-badge month">14 days</span></td>
                   </tr>
                 </tbody>
               </table>
+              <div class="empty-state" id="throttle-empty-state" role="status" aria-live="polite">
+                <p>No maintenance tasks matched "<span id="throttle-empty-query"></span>".</p>
+                <button type="button" class="btn btn-tiny btn-secondary" id="throttle-clear-btn">Clear Search</button>
+              </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Config Builder Section -->
+    <section class="config-builder-section" id="config-builder">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="badge-container" style="justify-content: center;">
+            <span class="hero-badge color-purple">Interactive Generator</span>
+          </div>
+          <h2 class="section-title">Build Your <span class="gradient-text">winslopr.config.json</span></h2>
+          <p class="section-subtitle">Toggle tasks, tune Smart-Throttle day intervals, and copy or download a ready-to-use config file directly from your browser.</p>
+        </div>
+
+        <div class="builder-presets" role="group" aria-label="Configuration presets">
+          <button type="button" class="preset-btn active" data-preset="default">Balanced Default</button>
+          <button type="button" class="preset-btn" data-preset="fastboot">Ultra-Fast Boot (&lt;3s)</button>
+          <button type="button" class="preset-btn" data-preset="deepclean">Deep Clean &amp; Trim</button>
+          <button type="button" class="preset-btn" data-preset="workstation">AI Workstation</button>
+        </div>
+
+        <div class="builder-grid">
+          <!-- Left: Interactive Task Toggles & Intervals -->
+          <div class="builder-controls-card">
+            <div class="builder-card-header">
+              <h3>Tasks &amp; Throttle Intervals</h3>
+              <span class="builder-summary-pill" id="builder-enabled-count">13 / 15 enabled</span>
+            </div>
+            <div class="builder-task-list" id="builder-task-list">
+              <!-- Populated dynamically by script.js -->
+            </div>
+          </div>
+
+          <!-- Right: Live JSON Preview & Export -->
+          <div class="builder-preview-card">
+            <div class="builder-card-header">
+              <h3>Live <code>winslopr.config.json</code></h3>
+              <div class="builder-actions">
+                <button type="button" class="btn btn-tiny btn-primary" id="builder-copy-btn">Copy JSON</button>
+                <button type="button" class="btn btn-tiny btn-emerald" id="builder-download-btn">Download JSON</button>
+                <button type="button" class="btn btn-tiny btn-secondary" id="builder-reset-btn">Reset</button>
+              </div>
+            </div>
+            <pre class="json-preview-body" id="builder-json-preview" aria-live="polite"></pre>
+            <div class="builder-run-bar">
+              <span class="builder-run-label">Drop in your home folder or run directly with <code>-c</code>:</span>
+              <div class="code-snippet-box">
+                <code>npx github:radday5/system-check-cli -s -y -c "./winslopr.config.json"</code>
+                <button type="button" class="code-copy-btn" data-copy="npx github:radday5/system-check-cli -s -y -c &quot;./winslopr.config.json&quot;">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety, Privacy & Rollback Section -->
+    <section class="safety-section" id="safety">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="badge-container" style="justify-content: center;">
+            <span class="hero-badge color-emerald">Safety First Architecture</span>
+          </div>
+          <h2 class="section-title">Safety, Privacy &amp; <span class="gradient-text-emerald">Instant Rollback</span></h2>
+          <p class="section-subtitle">System tweaks shouldn't be a one-way street. Winslopr v26.10.0 lets you preview every change first and automatically snapshots registry keys before writing.</p>
+        </div>
+
+        <div class="safety-grid">
+          <div class="safety-card">
+            <div class="feature-icon bg-cyan" aria-hidden="true">🧪</div>
+            <h3>Zero-Write <code>--dry-run</code> Preview</h3>
+            <p>Pass <code>--dry-run</code> with any task or preset to see every planned command, registry path, and cleanup folder printed cleanly without modifying your system or updating <code>winslopr-state.json</code>.</p>
+          </div>
+
+          <div class="safety-card">
+            <div class="feature-icon bg-emerald" aria-hidden="true">💾</div>
+            <h3>Automatic Registry Snapshots</h3>
+            <p>Before <code>slop</code> or <code>cuttingEdge</code> writes a single registry policy, Winslopr runs native <code>reg export</code> backups into <code>%LOCALAPPDATA%\winslopr-backups\&lt;timestamp&gt;\</code> so your prior state is always preserved.</p>
+          </div>
+
+          <div class="safety-card">
+            <div class="feature-icon bg-purple" aria-hidden="true">🔒</div>
+            <h3>100% Local &amp; Auditable</h3>
+            <p>Zero external telemetry, zero hidden binaries, and full ISC open-source transparency. Disk cleanup preserves core <code>Windows\Logs\CBS</code> and DISM logs needed for troubleshooting.</p>
+          </div>
+        </div>
+
+        <div class="rollback-strip">
+          <div>
+            <h3>Revert Any Registry Tweak in Seconds</h3>
+            <p>Inspect saved backup snapshots or roll back cleanly using the built-in <code>--restore</code> command. Everything stays stored locally under <code>%LOCALAPPDATA%\winslopr-backups\</code>.</p>
+          </div>
+          <div class="rollback-commands">
+            <div class="code-snippet-box">
+              <code>npx github:radday5/system-check-cli --dry-run -t slop cuttingEdge</code>
+              <button type="button" class="code-copy-btn" data-copy="npx github:radday5/system-check-cli --dry-run -t slop cuttingEdge">Copy</button>
+            </div>
+            <div class="code-snippet-box">
+              <code>npx github:radday5/system-check-cli --restore list</code>
+              <button type="button" class="code-copy-btn" data-copy="npx github:radday5/system-check-cli --restore list">Copy</button>
+            </div>
+            <div class="code-snippet-box">
+              <code>npx github:radday5/system-check-cli --restore latest</code>
+              <button type="button" class="code-copy-btn" data-copy="npx github:radday5/system-check-cli --restore latest">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's New / Changelog Section -->
+    <section class="changelog-section" id="changelog">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="badge-container" style="justify-content: center;">
+            <span class="hero-badge color-cyan">Release History</span>
+          </div>
+          <h2 class="section-title">What's New in <span class="gradient-text">Winslopr</span></h2>
+          <p class="section-subtitle">Steady monthly engineering updates tracking the latest Windows 11 builds and power-user hardware diagnostics.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item latest">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-head">
+              <div class="timeline-version-group">
+                <span class="version-tag">v26.10.0</span>
+                <span class="latest-pill">Latest</span>
+              </div>
+              <span class="timeline-date">November 2026</span>
+            </div>
+            <h3 class="timeline-title">Health Doctor, Dry-Run, Rollback &amp; Win 11 25H2/26H2 AI Controls</h3>
+            <ul class="timeline-list">
+              <li>Added read-only <code>--doctor</code> system audit (0–100 health score) with <code>--json</code> and standalone <code>--html</code> report exports — runs without Administrator rights.</li>
+              <li>Added NVMe/SATA SMART reliability checks, per-GPU NVIDIA/CUDA VRAM &amp; temp telemetry, local Ollama (<code>:11434</code>), Docker/WSL2, and DNS/link speed diagnostics.</li>
+              <li>Added <code>--dry-run</code> simulation mode and automatic <code>reg export</code> snapshots in <code>%LOCALAPPDATA%\winslopr-backups\</code> with <code>--restore [timestamp|latest|list]</code> rollback.</li>
+              <li>Expanded Win 11 25H2/26H2 slop removal to cover Notepad AI/Cowriter, Paint Cocreator/Generative Fill, and Explorer AI Actions.</li>
+              <li>Fixed missing <code>writeLog</code> import in package updates, Display Adapter registry GUID for &gt;4GB AMD/Intel VRAM, CBS/DISM log preservation during cleanup, VBS/ECN/<code>0xFFFFFFFF</code> registry checks, and true stateless <code>--no-throttle</code>.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-head">
+              <div class="timeline-version-group">
+                <span class="version-tag">v26.9.1</span>
+              </div>
+              <span class="timeline-date">October 2026</span>
+            </div>
+            <h3 class="timeline-title">Task Aliases &amp; Positional CLI Shortcuts</h3>
+            <ul class="timeline-list">
+              <li>Added direct positional task execution and shorthand aliases (<code>clean</code>, <code>cleanit</code>, <code>update</code>, <code>debloat</code>, <code>trim</code>) for faster one-off runs.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-head">
+              <div class="timeline-version-group">
+                <span class="version-tag">v26.9.0</span>
+              </div>
+              <span class="timeline-date">September 2026</span>
+            </div>
+            <h3 class="timeline-title">Click-to-Do Blocking, Edge RAM Silencer &amp; Classic Context Menus</h3>
+            <ul class="timeline-list">
+              <li>Blocked Click-to-Do &amp; Recall policies, silenced Edge background startup boost (~500MB RAM reclaimed), restored Classic Windows 11 Context Menus, and added Multi-GPU reporting.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-head">
+              <div class="timeline-version-group">
+                <span class="version-tag">v26.8.0</span>
+              </div>
+              <span class="timeline-date">August 2026</span>
+            </div>
+            <h3 class="timeline-title">TCP Auto-Tuning, Crash Dump Cleanup &amp; Logon Task Binding</h3>
+            <ul class="timeline-list">
+              <li>Added TCP Auto-Tuning optimization, deeper RAM &amp; disk telemetry, minidump cleanup, and windowless current-user Task Scheduler binding.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-head">
+              <div class="timeline-version-group">
+                <span class="version-tag">v26.7.0</span>
+              </div>
+              <span class="timeline-date">August 2026</span>
+            </div>
+            <h3 class="timeline-title">Batched Temp Cleanup &amp; Faster PowerShell Invocations</h3>
+            <ul class="timeline-list">
+              <li>Batched temporary file removal, upgraded GPU VRAM detection, added non-interactive Winget flags, and adopted <code>-NoProfile</code> PowerShell startup optimizations.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-head">
+              <div class="timeline-version-group">
+                <span class="version-tag">v26.6.0</span>
+              </div>
+              <span class="timeline-date">June 2026</span>
+            </div>
+            <h3 class="timeline-title">Custom Configuration JSON &amp; Silent PowerShell Disk Cleanup</h3>
+            <ul class="timeline-list">
+              <li>Introduced auto-discovered <code>winslopr.config.json</code> / <code>.winsloprrc.json</code> task &amp; interval overrides and replaced hanging <code>cleanmgr.exe</code> dialogs with silent PowerShell cleanup.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -297,17 +637,17 @@
       <div class="section-container">
         <div class="section-header">
           <h2 class="section-title">Command Line <span class="gradient-text">Options Reference</span></h2>
-          <p class="section-subtitle">Customize the clean-up routines directly using simple command switches.</p>
+          <p class="section-subtitle">Complete v26.10.0 reference for flags, task aliases, prerequisites, Task Scheduler automation, and custom configs.</p>
         </div>
 
         <div class="usage-tabs-container">
           <!-- Left: Tab Selectors -->
           <div class="usage-tabs-nav" role="tablist" aria-label="CLI Options Tabs">
-            <button class="tab-nav-btn active" role="tab" aria-selected="true" aria-controls="panel-prereqs" id="tab-prereqs">📋 Prerequisites</button>
-            <button class="tab-nav-btn" role="tab" aria-selected="false" aria-controls="panel-flags" id="tab-flags">⚙️ CLI Flags</button>
-            <button class="tab-nav-btn" role="tab" aria-selected="false" aria-controls="panel-examples" id="tab-examples">💡 Pro Examples</button>
-            <button class="tab-nav-btn" role="tab" aria-selected="false" aria-controls="panel-startup" id="tab-startup">⏰ Boot Automation</button>
-            <button class="tab-nav-btn" role="tab" aria-selected="false" aria-controls="panel-config" id="tab-config">⚙️ Custom Config</button>
+            <button type="button" class="tab-nav-btn active" role="tab" aria-selected="true" aria-controls="panel-prereqs" id="tab-prereqs">📋 Prerequisites</button>
+            <button type="button" class="tab-nav-btn" role="tab" aria-selected="false" aria-controls="panel-flags" id="tab-flags">⚙️ CLI Flags</button>
+            <button type="button" class="tab-nav-btn" role="tab" aria-selected="false" aria-controls="panel-examples" id="tab-examples">💡 Pro Examples</button>
+            <button type="button" class="tab-nav-btn" role="tab" aria-selected="false" aria-controls="panel-startup" id="tab-startup">⏰ Boot Automation</button>
+            <button type="button" class="tab-nav-btn" role="tab" aria-selected="false" aria-controls="panel-config" id="tab-config">🧩 Custom Config</button>
           </div>
 
           <!-- Right: Tab Panels -->
@@ -316,25 +656,27 @@
             <!-- Panel 0: Prerequisites -->
             <div class="tab-panel active" id="panel-prereqs" role="tabpanel" aria-labelledby="tab-prereqs">
               <div class="prereqs-content">
-                <h3>System Prerequisites & Dependencies</h3>
-                <p>Before running Winslopr, ensure your system meets these basic requirements. Since the utility performs low-level Windows maintenance, specific components and elevated access are mandatory.</p>
-                
+                <h3>System Prerequisites &amp; Dependencies</h3>
+                <p>Before running Winslopr, make sure your Windows machine meets these requirements. Read-only diagnostics run immediately as a standard user; active repairs and registry policies require an elevated shell.</p>
+
                 <div class="prereqs-grid">
                   <!-- Node.js Requirement -->
                   <div class="prereq-card">
                     <div class="prereq-card-header">
-                      <span class="prereq-icon">🟢</span>
+                      <span class="prereq-icon" aria-hidden="true">🟢</span>
                       <h4>Node.js Runtime (Required)</h4>
                     </div>
-                    <p>Winslopr is built on the Node.js framework. To run the utility instantly via <code>npx</code> or standard scripts, you must have **Node.js v20.0.0 or higher** installed.</p>
+                    <p>Winslopr is built on Node.js ESM. To run the CLI via <code>npx github:radday5/system-check-cli</code> or local link, you must have <strong>Node.js v20.0.0 or higher</strong> installed.</p>
                     <div class="prereq-actions">
                       <a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer" class="btn btn-tiny btn-primary">Download Official Installer</a>
-                      <span class="prereq-or">or install instantly using your package manager:</span>
-                      <div class="code-snippet-box select-all">
+                      <span class="prereq-or">or install via your package manager:</span>
+                      <div class="code-snippet-box">
                         <code>winget install OpenJS.NodeJS</code>
+                        <button type="button" class="code-copy-btn" data-copy="winget install OpenJS.NodeJS">Copy</button>
                       </div>
-                      <div class="code-snippet-box select-all">
+                      <div class="code-snippet-box">
                         <code>choco install nodejs</code>
+                        <button type="button" class="code-copy-btn" data-copy="choco install nodejs">Copy</button>
                       </div>
                     </div>
                   </div>
@@ -342,57 +684,80 @@
                   <!-- Administrator Privileges -->
                   <div class="prereq-card">
                     <div class="prereq-card-header">
-                      <span class="prereq-icon">🛡️</span>
-                      <h4>Administrator Rights (Required)</h4>
+                      <span class="prereq-icon" aria-hidden="true">🛡️</span>
+                      <h4>Administrator Rights (Maintenance Tasks)</h4>
                     </div>
-                    <p>Low-level tasks (blocking telemetry, removing system bloatware, resetting network stacks, running SFC & DISM scans) require elevated system permissions. You must open your terminal or PowerShell window **as an Administrator**.</p>
+                    <p>Low-level maintenance (blocking telemetry, removing Windows AI bloatware, resetting network stacks, running SFC &amp; DISM scans, or restoring registry snapshots) requires elevated permissions. Open PowerShell or Windows Terminal <strong>as an Administrator</strong>.</p>
+                    <div class="alert-box info" style="margin-bottom: 12px;">
+                      <p><strong>No Admin needed for audits:</strong> Read-only <code>--doctor</code> (including <code>--json</code> / <code>--html</code>) and <code>--info</code> (<code>-i</code>) work without elevation.</p>
+                    </div>
                     <div class="alert-box warning">
-                      <p>Running the CLI in a non-admin session will trigger safety aborts or skip core repairs.</p>
+                      <p>Running write tasks in a non-admin session will trigger safety aborts before touching protected keys.</p>
                     </div>
                   </div>
 
                   <!-- OS Compatibility -->
                   <div class="prereq-card">
                     <div class="prereq-card-header">
-                      <span class="prereq-icon">💻</span>
+                      <span class="prereq-icon" aria-hidden="true">💻</span>
                       <h4>Operating System Compatibility</h4>
                     </div>
-                    <p>Winslopr is custom-engineered specifically for **Windows 10 and Windows 11**. It relies directly on native Windows tools (SFC, DISM, defrag, winget) and registry modification policies that do not exist on other platforms.</p>
+                    <p>Winslopr is engineered specifically for <strong>Windows 10 and Windows 11 (including 25H2 &amp; 26H2)</strong>. It integrates directly with native Windows tooling (SFC, DISM, PowerShell Storage/SMART cmdlets, Winget, and registry policy hives).</p>
                   </div>
                 </div>
               </div>
             </div>
-            
+
             <!-- Panel 1: CLI Flags -->
             <div class="tab-panel" id="panel-flags" role="tabpanel" aria-labelledby="tab-flags">
               <div class="flags-grid">
                 <div class="flag-row">
-                  <div class="flag-cell-name"><code>--yes</code>, <code>-y</code></div>
-                  <div class="flag-cell-desc"><strong>"Yes to All" mode.</strong> Automatically accepts all update/install checks. Skips interactive confirmation.</div>
+                  <div class="flag-cell-name"><code>--doctor</code> <span class="flag-new-badge">New</span></div>
+                  <div class="flag-cell-desc"><strong>Read-Only Health Audit (0–100 Score).</strong> Checks Windows build/uptime, pending reboots, BSOD minidumps, Defender/Firewall, NVMe/disk SMART reliability, NVIDIA GPU VRAM/temp/CUDA, local Ollama (<code>:11434</code>), Docker/WSL2, and DNS latency &amp; link speed. Works without Admin.</div>
                 </div>
                 <div class="flag-row">
-                  <div class="flag-cell-name"><code>--silent</code>, <code>-s</code></div>
-                  <div class="flag-cell-desc"><strong>Non-interactive mode.</strong> Skips the main selection menu, runs the default check list, and applies Smart-Throttling. Perfect for background tasks.</div>
+                  <div class="flag-cell-name"><code>--json</code> <span class="flag-new-badge">New</span></div>
+                  <div class="flag-cell-desc"><strong>Structured JSON Export.</strong> Outputs machine-readable JSON when paired with <code>--doctor</code> for scripting, monitoring, or dashboards.</div>
                 </div>
                 <div class="flag-row">
-                  <div class="flag-cell-name"><code>--force</code>, <code>-f</code></div>
-                  <div class="flag-cell-desc"><strong>Force mode.</strong> Overrides and ignores all Smart-Throttle duration windows, forcing all active tasks to run.</div>
+                  <div class="flag-cell-name"><code>--html [file]</code> <span class="flag-new-badge">New</span></div>
+                  <div class="flag-cell-desc"><strong>Standalone HTML Report.</strong> Generates a self-contained dark-themed HTML report from <code>--doctor</code> (defaults to <code>winslopr-doctor-report.html</code>).</div>
+                </div>
+                <div class="flag-row">
+                  <div class="flag-cell-name"><code>--dry-run</code> <span class="flag-new-badge">New</span></div>
+                  <div class="flag-cell-desc"><strong>Safe Simulation Mode.</strong> Previews all planned commands, cleanup targets, and registry edits without modifying the system or writing to <code>winslopr-state.json</code>.</div>
+                </div>
+                <div class="flag-row">
+                  <div class="flag-cell-name"><code>--restore [target]</code> <span class="flag-new-badge">New</span></div>
+                  <div class="flag-cell-desc"><strong>Registry Snapshot Rollback.</strong> Pass <code>list</code>, <code>latest</code>, or a specific timestamp to inspect or restore automatic <code>reg export</code> backups saved under <code>%LOCALAPPDATA%\winslopr-backups\</code> before <code>slop</code> / <code>cuttingEdge</code> edits.</div>
+                </div>
+                <div class="flag-row">
+                  <div class="flag-cell-name"><code>--yes</code> <code>-y</code></div>
+                  <div class="flag-cell-desc"><strong>"Yes to All" Mode.</strong> Automatically confirms update and enhancement prompts without interactive confirmation.</div>
+                </div>
+                <div class="flag-row">
+                  <div class="flag-cell-name"><code>--silent</code> <code>-s</code></div>
+                  <div class="flag-cell-desc"><strong>Non-Interactive Mode.</strong> Skips the interactive checkbox menu, runs default enabled tasks, and enforces Smart-Throttling. Ideal for Task Scheduler.</div>
+                </div>
+                <div class="flag-row">
+                  <div class="flag-cell-name"><code>--force</code> <code>-f</code></div>
+                  <div class="flag-cell-desc"><strong>Force Mode.</strong> Bypasses Smart-Throttle cooldown windows in silent mode and updates timestamps upon completion.</div>
                 </div>
                 <div class="flag-row">
                   <div class="flag-cell-name"><code>--no-throttle</code></div>
-                  <div class="flag-cell-desc">Disables state loading and skips writing to the local state file, running in non-throttled mode.</div>
+                  <div class="flag-cell-desc"><strong>Stateless Unthrottled Mode.</strong> Disables Smart-Throttle completely — skips <strong>both reading and writing</strong> <code>%LOCALAPPDATA%\winslopr-state.json</code>.</div>
                 </div>
                 <div class="flag-row">
-                  <div class="flag-cell-name"><code>--info</code>, <code>-i</code></div>
-                  <div class="flag-cell-desc"><strong>Information Mode.</strong> Instantly query and print out detailed OS, Motherboard, GPU (with VRAM), and memory diagnostics, then immediately exit.</div>
+                  <div class="flag-cell-name"><code>--info</code> <code>-i</code></div>
+                  <div class="flag-cell-desc"><strong>Hardware Info Mode.</strong> Prints detailed OS, Motherboard, Multi-GPU VRAM, NVMe SMART, and RAM diagnostics in read-only mode and exits.</div>
                 </div>
                 <div class="flag-row">
-                  <div class="flag-cell-name"><code>--tasks</code>, <code>-t</code>, <em>positional</em></div>
-                  <div class="flag-cell-desc"><strong>Target specific jobs or aliases.</strong> Run specific tasks directly by name or shorthand (e.g. <code>clean</code>, <code>cleanit</code>, <code>slop</code>, <code>update</code>, <code>dns</code>, <code>optimize</code>). Example: <code>winslopr clean -s -y</code>.</div>
+                  <div class="flag-cell-name"><code>--tasks</code> <code>-t</code> <em>positional</em></div>
+                  <div class="flag-cell-desc"><strong>Target Tasks or Aliases.</strong> Run specific keys or shorthand aliases: <code>clean</code> / <code>cleanit</code> / <code>clean-it</code>, <code>temp</code>, <code>debloat</code>, <code>update</code> / <code>updates</code>, <code>sysinfo</code>, <code>tweaks</code> / <code>gaming</code>, <code>net</code>, <code>trim</code> / <code>defrag</code>. Unknown names print a clear warning and list valid options.</div>
                 </div>
                 <div class="flag-row">
-                  <div class="flag-cell-name"><code>--config</code>, <code>-c</code></div>
-                  <div class="flag-cell-desc"><strong>Custom Configuration.</strong> Path to a custom configuration JSON file containing custom task choices and intervals.</div>
+                  <div class="flag-cell-name"><code>--config</code> <code>-c</code></div>
+                  <div class="flag-cell-desc"><strong>Custom Configuration.</strong> Load a specific JSON config file overriding enabled tasks and throttle intervals.</div>
                 </div>
               </div>
             </div>
@@ -400,42 +765,56 @@
             <!-- Panel 2: Pro Examples -->
             <div class="tab-panel" id="panel-examples" role="tabpanel" aria-labelledby="tab-examples">
               <div class="code-example-block">
-                <h4>1. Fully Silent Maintenance (Standard Auto Run)</h4>
-                <p class="code-explain">Runs default checks, skips prompt questions, installs necessary packages, and applies Smart-Throttling intervals.</p>
+                <h4>1. Read-Only System Health Audit (Doctor + JSON / HTML)</h4>
+                <p class="code-explain">Runs full OS, NVMe SMART, GPU/CUDA, Ollama, Docker/WSL2, and network checks without Admin rights and generates a standalone HTML report.</p>
                 <div class="code-snippet-box">
-                  <code>npx winslopr -s -y</code>
+                  <code>npx github:radday5/system-check-cli --doctor --html</code>
+                  <button type="button" class="code-copy-btn" data-copy="npx github:radday5/system-check-cli --doctor --html">Copy</button>
                 </div>
               </div>
 
               <div class="code-example-block">
-                <h4>2. Forced Clean-up Override</h4>
-                <p class="code-explain">Bypasses the throttling intervals completely and forces a deep SFC, DISM, and drive defragmentation check right now.</p>
+                <h4>2. Forced SFC, DISM &amp; Drive Trim/Defrag Override</h4>
+                <p class="code-explain">Because <code>optimize</code> defaults to opt-in (<code>checked: false</code>), pass <code>-t sfc dism optimize</code> with <code>-f</code> to explicitly force all three heavy maintenance jobs now.</p>
                 <div class="code-snippet-box">
-                  <code>npx winslopr -s -y -f</code>
+                  <code>npx github:radday5/system-check-cli -t sfc dism optimize -s -y -f</code>
+                  <button type="button" class="code-copy-btn" data-copy="npx github:radday5/system-check-cli -t sfc dism optimize -s -y -f">Copy</button>
                 </div>
               </div>
 
               <div class="code-example-block">
-                <h4>3. Diagnostics-Only Mode</h4>
-                <p class="code-explain">Exits quickly after presenting all core system information specs.</p>
+                <h4>3. Fully Silent Maintenance (Standard Boot Run)</h4>
+                <p class="code-explain">Runs default enabled tasks silently, auto-confirms updates, and respects Smart-Throttling intervals.</p>
                 <div class="code-snippet-box">
-                  <code>npx winslopr -i</code>
+                  <code>npx github:radday5/system-check-cli -s -y</code>
+                  <button type="button" class="code-copy-btn" data-copy="npx github:radday5/system-check-cli -s -y">Copy</button>
                 </div>
               </div>
 
               <div class="code-example-block">
-                <h4>4. Load Custom Configuration File</h4>
-                <p class="code-explain">Runs Winslopr silently using custom task check states and throttle intervals defined in a JSON file.</p>
+                <h4>4. Preview Slop &amp; Tweaks Safely with Dry-Run</h4>
+                <p class="code-explain">Shows every registry policy and tweak that would apply on Win 11 25H2/26H2 without modifying anything on disk.</p>
                 <div class="code-snippet-box">
-                  <code>npx winslopr -s -y -c "C:\path\to\config.json"</code>
+                  <code>npx github:radday5/system-check-cli --dry-run -t slop cuttingEdge</code>
+                  <button type="button" class="code-copy-btn" data-copy="npx github:radday5/system-check-cli --dry-run -t slop cuttingEdge">Copy</button>
                 </div>
               </div>
 
               <div class="code-example-block">
-                <h4>5. Dedicated Clean-It (Deep Storage Purge)</h4>
-                <p class="code-explain">Directly purges temporary files, DirectX shader cache, Explorer thumbnail caches, Windows crash dumps, and empties the Recycle Bin.</p>
+                <h4>5. Dedicated Deep Storage Cleanup (<code>clean</code> Alias)</h4>
+                <p class="code-explain">Expands to <code>cleanup</code>, <code>recyclebin</code>, and <code>diskcleanup</code> — clearing temp files, DirectX shaders, thumbnails, crash dumps, and Recycle Bin while keeping CBS/DISM logs intact.</p>
                 <div class="code-snippet-box">
-                  <code>npx winslopr clean -s -y</code>
+                  <code>npx github:radday5/system-check-cli clean -s -y</code>
+                  <button type="button" class="code-copy-btn" data-copy="npx github:radday5/system-check-cli clean -s -y">Copy</button>
+                </div>
+              </div>
+
+              <div class="code-example-block">
+                <h4>6. Run with Custom Configuration JSON</h4>
+                <p class="code-explain">Uses a file generated in the Interactive Config Builder above with your own task toggles and throttle windows.</p>
+                <div class="code-snippet-box">
+                  <code>npx github:radday5/system-check-cli -s -y -c "C:\path\to\winslopr.config.json"</code>
+                  <button type="button" class="code-copy-btn" data-copy="npx github:radday5/system-check-cli -s -y -c &quot;C:\path\to\winslopr.config.json&quot;">Copy</button>
                 </div>
               </div>
             </div>
@@ -444,10 +823,10 @@
             <div class="tab-panel" id="panel-startup" role="tabpanel" aria-labelledby="tab-startup">
               <div class="startup-explanation">
                 <h3>Scheduled Background Task Installation</h3>
-                <p>Ensure your computer keeps running pristine clean and fully upgraded by setting up Winslopr to run silently in the background at every user login via Windows Task Scheduler (<code>WinsloprMaintenance</code>).</p>
-                
-                <div class="alert-box note">
-                  <p><strong>Note:</strong> Installing the scheduler requires opening your shell (PowerShell or CMD) as an <strong>Administrator</strong>.</p>
+                <p>Keep your system clean and upgraded automatically by registering Winslopr to run silently in the background at user logon via Windows Task Scheduler (<code>WinsloprMaintenance</code>).</p>
+
+                <div class="alert-box">
+                  <p><strong>Note:</strong> Clone the repository first and open PowerShell or Windows Terminal as an <strong>Administrator</strong> to register or remove the scheduled task.</p>
                 </div>
 
                 <div class="step-guide">
@@ -455,13 +834,15 @@
                     <span class="step-num">1</span>
                     <div class="step-content">
                       <h4>Install the Task Scheduler Entry</h4>
-                      <p>Run the setup command from your Winslopr project directory to register the background startup task automatically:</p>
-                      <div class="code-snippet-box select-all">
+                      <p>Run from inside your cloned <code>system-check-cli</code> directory:</p>
+                      <div class="code-snippet-box">
                         <code>npm run startup:install</code>
+                        <button type="button" class="code-copy-btn" data-copy="npm run startup:install">Copy</button>
                       </div>
-                      <p class="install-subtext">Or invoke PowerShell directly:</p>
-                      <div class="code-snippet-box select-all">
+                      <p class="install-subtext">Or invoke the PowerShell script directly:</p>
+                      <div class="code-snippet-box">
                         <code>powershell -ExecutionPolicy Bypass -File ./scripts/manage-startup.ps1 -Action install</code>
+                        <button type="button" class="code-copy-btn" data-copy="powershell -ExecutionPolicy Bypass -File ./scripts/manage-startup.ps1 -Action install">Copy</button>
                       </div>
                     </div>
                   </div>
@@ -470,13 +851,15 @@
                     <span class="step-num">2</span>
                     <div class="step-content">
                       <h4>Uninstall / Remove Automation</h4>
-                      <p>If you need to remove the automated startup task from Windows Task Scheduler at any time, run:</p>
-                      <div class="code-snippet-box select-all">
+                      <p>Remove the scheduled background task cleanly at any time:</p>
+                      <div class="code-snippet-box">
                         <code>npm run startup:uninstall</code>
+                        <button type="button" class="code-copy-btn" data-copy="npm run startup:uninstall">Copy</button>
                       </div>
                       <p class="install-subtext">Or via PowerShell:</p>
-                      <div class="code-snippet-box select-all">
+                      <div class="code-snippet-box">
                         <code>powershell -ExecutionPolicy Bypass -File ./scripts/manage-startup.ps1 -Action uninstall</code>
+                        <button type="button" class="code-copy-btn" data-copy="powershell -ExecutionPolicy Bypass -File ./scripts/manage-startup.ps1 -Action uninstall">Copy</button>
                       </div>
                     </div>
                   </div>
@@ -488,44 +871,52 @@
             <div class="tab-panel" id="panel-config" role="tabpanel" aria-labelledby="tab-config">
               <div class="config-explanation">
                 <h3>Custom Configuration JSON</h3>
-                <p>Winslopr automatically scans for configuration JSON files (named <code>winslopr.config.json</code>, <code>.winsloprrc.json</code>, or <code>.winsloprrc</code>) in the current directory or user profile directory. You can also specify one manually using <code>-c</code> or <code>--config</code>.</p>
-                
-                <div class="alert-box note">
-                  <p><strong>Config Structure:</strong> Create a JSON file with the <code>tasks</code> object (booleans) and <code>intervals</code> object (days) as shown below.</p>
+                <p>Winslopr automatically discovers <code>winslopr.config.json</code>, <code>.winsloprrc.json</code>, or <code>.winsloprrc</code> in the current working directory or your user home folder. You can also pass an explicit path via <code>-c</code> / <code>--config</code>.</p>
+
+                <div class="alert-box info" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+                  <p><strong>Want to generate this visually?</strong> Use the interactive toggle &amp; download studio above.</p>
+                  <a href="#config-builder" class="btn btn-tiny btn-primary">Open Config Builder</a>
                 </div>
 
-                <div class="code-snippet-box select-all" style="max-height: 250px; overflow-y: auto;">
-                  <pre><code style="font-family: 'Fira Code', monospace; font-size: 0.85rem; color: var(--color-text-bright);">{
+                <div class="code-snippet-box multiline">
+                  <div class="code-snippet-header">
+                    <span>winslopr.config.json</span>
+                    <button type="button" class="code-copy-btn" id="copy-static-config-btn">Copy JSON</button>
+                  </div>
+                  <pre><code id="static-config-json">{
   "tasks": {
     "slop": true,
     "hwInfo": true,
-    "winUpdate": false,
+    "winUpdate": true,
     "winget": true,
-    "choco": false,
-    "dism": false,
-    "sfc": false,
+    "choco": true,
+    "dism": true,
+    "sfc": true,
     "cleanup": true,
     "recyclebin": true,
     "cuttingEdge": true,
     "diskcleanup": false,
     "wucleanup": true,
     "dns": true,
-    "network": false,
+    "network": true,
     "optimize": false
   },
   "intervals": {
-    "cleanup": 2,
-    "recyclebin": 2,
-    "winget": 5,
-    "choco": 5,
-    "cuttingEdge": 5,
-    "winUpdate": 14,
-    "network": 14,
-    "dism": 30,
-    "sfc": 30,
-    "diskcleanup": 30,
-    "wucleanup": 30,
-    "optimize": 30
+    "slop": 0,
+    "hwInfo": 0,
+    "winUpdate": 7,
+    "winget": 3,
+    "choco": 3,
+    "dism": 14,
+    "sfc": 14,
+    "cleanup": 1,
+    "recyclebin": 1,
+    "cuttingEdge": 3,
+    "diskcleanup": 14,
+    "wucleanup": 14,
+    "dns": 0,
+    "network": 7,
+    "optimize": 14
   }
 }</code></pre>
                 </div>
@@ -542,10 +933,11 @@
       <div class="hero-glow secondary-glow cta-glow"></div>
       <div class="section-container cta-container">
         <h2>Enjoy a cleaner, faster Windows environment today.</h2>
-        <p>Winslopr is open-source, lightweight, and requires no permanent installation overhead.</p>
+        <p>Winslopr v26.10.0 is open-source, auditable, and runs cleanly straight from GitHub via <code>npx</code>.</p>
         <div class="cta-actions">
-          <a href="#home" class="btn btn-primary">Try Now</a>
-          <a href="https://github.com/radday5/system-check-cli" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Give it a ⭐ on GitHub</a>
+          <a href="#home" class="btn btn-primary">Get Started Now</a>
+          <a href="#config-builder" class="btn btn-secondary">Build Custom Config</a>
+          <a href="https://github.com/radday5/system-check-cli" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Star on GitHub</a>
         </div>
       </div>
     </section>
@@ -555,11 +947,18 @@
   <footer class="footer">
     <div class="section-container footer-container">
       <div class="footer-left">
-        <span class="footer-logo">🧹 Winslopr</span>
-        <p class="footer-desc">A professional maintenance utility to clean slop and boost stability for Windows power-users.</p>
+        <span class="footer-logo">Winslopr v26.10.0</span>
+        <p class="footer-desc">An open-source Windows 10 &amp; 11 maintenance utility to remove AI bloat, run hardware health audits, and keep boot times fast.</p>
       </div>
-        <p class="footer-credits">Developed & maintained by <a href="https://github.com/radday5" target="_blank" rel="noopener noreferrer">radday5</a> (Space.junkie). Inspired by the Windows debloat & tuning community. Licensed under the ISC License.</p>
-        <p class="footer-repo-link"><a href="https://github.com/radday5/system-check-cli" target="_blank" rel="noopener noreferrer">GitHub Repository</a> • <a href="https://github.com/radday5/system-check-cli/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a></p>
+      <div class="footer-right">
+        <p class="footer-credits">Developed &amp; maintained by <a href="https://github.com/radday5" target="_blank" rel="noopener noreferrer">radday5</a> (Space.junkie). Built for Windows power-users. Licensed under the ISC License.</p>
+        <p class="footer-repo-link">
+          <a href="https://github.com/radday5/system-check-cli" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          &bull;
+          <a href="https://github.com/radday5/system-check-cli/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          &bull;
+          <a href="https://github.com/radday5/system-check-cli/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a>
+        </p>
       </div>
     </div>
   </footer>

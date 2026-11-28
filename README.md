@@ -1,42 +1,45 @@
-# Winslopr (Windows Slop Remover)
+# Winslopr v26.10.0 (Windows Slop Remover & System Health CLI)
 
-A powerful, interactive command-line tool built with Node.js to automate the removal of "Windows Slop" (bloatware, AI features, telemetry), perform system maintenance, and keep your software updated.
+A fast, transparent Node.js CLI for removing "Windows Slop" (AI bloatware, telemetry, ads), running read-only system/NVMe/AI-stack health diagnostics (`--doctor`), and automating safe, reversible Windows 10 & 11 maintenance.
+
+---
 
 ## ✨ Features
 
--   **⚡ Smart-Throttling (Startup Optimization)**: Automatically limits heavy or disruptive tasks (like SFC scans, DISM health checks, full disk defrags, system/package updates, and network adapter resets) to run only at sensible intervals (e.g. 7 or 14 days) during silent startup runs, ensuring your computer boots in **under 5 seconds** instead of hogging resources for 30+ minutes on every login.
--   **🧹 Slop Removal (24H2 Ready)**: Disables AI features (**Copilot**, **Windows Recall & Snapshots**, **Click to Do**, and Copilot Hardware Key), suppresses Microsoft Edge silent background execution & startup preloading (saving 300-800MB RAM), eliminates Windows Spotlight desktop icons, removes Bing search highlights, blocks Start Menu recommendation badges & promotions, eliminates File Explorer sync provider ads, turns off GameDVR background capture overhead, and disables Windows diagnostic telemetry services (`DiagTrack`, `dmwappushservice`).
--   **🛡️ Administrator Check**: Automatically verifies for required elevated privileges.
--   **🖥️ Multi-GPU Hardware & OS Info**: Provides a detailed summary of CPU, all installed GPUs (with dedicated VRAM and driver dates), RAM (speed in MHz & DIMM count), Motherboard, Windows version, and all fixed drives with color-coded capacity indicators.
--   **🔄 Windows Updates**: Scans for, lists, and **installs** pending Windows Updates.
--   **📦 Software Updates**: 
-    -   **Winget**: Refreshes sources and upgrades all outdated packages.
-    -   **Chocolatey**: Checks for and upgrades all outdated packages.
--   **🛠️ System Health**:
-    -   **DISM**: Repairs the Windows Component Store health.
-    -   **SFC**: Runs System File Checker (`sfc /scannow`) to repair corrupted system files.
--   **🧹 System Cleanup**:
-    -   **Temp Files**: Safely clears Windows and User temporary folders (skipping sensitive app folders).
-    -   **Recycle Bin**: Empties the Recycle Bin for all users.
-    -   **Disk Cleanup**: Runs Windows Disk Cleanup silently via PowerShell (cleans crash dumps, minidumps, thumbnail cache, DirectX shader cache, Delivery Optimization, and error reports).
-    -   **DNS Cache**: Flushes the DNS resolver cache (`ipconfig /flushdns`).
-    -   **Drive Optimization**: Runs `defrag /O` (Trim/Defrag) on all fixed logical drives.
--   **🚀 Cutting-Edge Enhancements**: Checks & toggles **Windows 11 Classic Full Context Menus** (bypasses "Show more options"), **Multimedia Network Throttling bypass** (low-latency gaming & streaming), Hardware-Accelerated GPU Scheduling (HAGS), Sudo for Windows, Windows Game Mode, DirectStorage (BypassIO), and TCP Window Auto-Tuning / ECN network throughput optimization.
--   **🌐 Network Repair**: Resets Winsock/IP stack and applies stability fixes for common 2.5GbE adapters (Intel/Realtek).
--   **📜 Real-time Logging**: Streams all command output directly to the console and saves a detailed execution log to your `%TEMP%` folder.
+- **🩺 Read-Only Health Audit (`--doctor`, `--json`, `--html`)**: Non-destructive diagnostics returning a 0–100 health score & grade:
+  - Windows release/build/uptime, pending reboot detection, and BSOD minidump count
+  - Windows Defender Real-Time Protection, signature age, and Firewall profile status
+  - **NVMe / Physical Disk SMART Reliability** (`Get-PhysicalDisk` + `Get-StorageReliabilityCounter`: wear %, temperature, uncorrected read/write errors, power-on hours)
+  - **AI / GPU / Dev Environment Checks**: per-GPU `nvidia-smi` VRAM/usage/temp/CUDA version, local **Ollama (`:11434`)** reachability & model count, **Docker** daemon status, and **WSL2** distros
+  - Non-destructive network checks: DNS resolution latency and active adapter link speeds
+  - Works smoothly even **without Administrator privileges** (gracefully notes elevated-only SMART counters)
+- **👀 Safe Preview (`--dry-run`)**: Preview every planned command, cleanup path, and registry policy before touching your system or state file.
+- **⏪ Automatic Registry Snapshots & Rollback (`--restore`)**: Before `slop` or `cuttingEdge` modifies the registry, Winslopr automatically exports targeted keys (`reg export`) into `%LOCALAPPDATA%\winslopr-backups\<timestamp>\` with a `manifest.json`. Roll back anytime with `winslopr --restore latest` or `winslopr --restore <timestamp>`.
+- **🧹 Slop Removal (Windows 11 24H2 / 25H2 / 26H2 Ready)**:
+  - Disables **Copilot**, **Windows Recall & Snapshots** (`AllowRecallEnablement`, `TurnOffSavingSnapshots`, `DisableRecall`), **Click to Do**, and the Copilot Hardware Key
+  - Disables **25H2/26H2 Inbox App AI Hooks**: Notepad AI/Cowriter (`DisableAIFeatures`) and Paint AI (`DisableCocreator`, `DisableImageCreator`, `DisableGenerativeFill`)
+  - Suppresses Microsoft Edge Copilot sidebar, shopping, background mode, and startup boost
+  - Removes Bing web search, Start Menu account/recommendation badges, Desktop Spotlight icon, File Explorer sync ads, GameDVR capture overhead, and disables `DiagTrack` / `dmwappushservice` telemetry services
+- **⚡ Smart-Throttling (Startup Optimization)**: Tracks last-run timestamps in `%LOCALAPPDATA%\winslopr-state.json` during silent startup runs so heavy tasks (SFC, DISM, updates, network resets) only run on sensible schedules. Use `--no-throttle` to skip both reading and writing the state file.
+- **🖥️ Accurate Multi-GPU Hardware & OS Info (`--info`)**: Per-GPU NVIDIA VRAM mapping via `nvidia-smi`, Display Adapter Class GUID (`{4d36e968-...}`) registry lookup for >4GB AMD/Intel GPUs, RAM speed & DIMM count, motherboard, and color-coded fixed drives.
+- **🔄 Windows & Package Updates**: Installs pending Windows Updates (automatically accepting pending EULAs via `AcceptEula()`), plus Winget and Chocolatey upgrades (gracefully skipping whichever manager isn't installed).
+- **🛠️ System Health & Safe Cleanup**: DISM `/CheckHealth` + automatic `/RestoreHealth`, `sfc /scannow`, Temp files, Recycle Bin, Windows Update download cache, DNS flush, drive TRIM/Defrag (`defrag /O`), and PowerShell Disk Cleanup (pruning `CbsPersist_*.log/.cab` archives >7 days while preserving active `CBS.log` and `dism.log`).
+- **🚀 Cutting-Edge Windows 11 Enhancements**: Inspects & safely enables HAGS, Sudo for Windows, Game Mode, TCP Window Auto-Tuning + ECN, Classic Full Context Menus, and Multimedia Network Throttling bypass (`0xFFFFFFFF`), while displaying read-only status for DirectStorage and VBS.
+- **🌐 Network Repair**: Resets Winsock/IPv4/IPv6 stack and applies EEE/ULP/Interrupt Moderation stability fixes for 2.5GbE adapters (Intel/Realtek).
 
 ---
 
 ## 🚀 How to Run
 
-### ⚡ Quick Start (No Install)
-The easiest way to run the tool is via `npx`. **Make sure to open your terminal (PowerShell or CMD) as an Administrator.**
+### ⚡ Quick Start via GitHub (`npx`)
+Run directly from GitHub without cloning. **Open PowerShell or Windows Terminal as Administrator** for maintenance tasks (`--doctor`, `--info`, `--dry-run`, and `--restore` listing work without elevation):
 
 ```bash
-npx winslopr
+npx github:radday5/system-check-cli --doctor
+npx github:radday5/system-check-cli
 ```
 
-### 🛠️ Local Installation (Development)
+### 🛠️ Local Installation & Global `winslopr` Command
 1. **Clone the repository**:
    ```bash
    git clone https://github.com/radday5/system-check-cli.git
@@ -46,43 +49,73 @@ npx winslopr
    ```bash
    npm install
    ```
-3. **Run the tool**:
+3. **Link globally (optional, enables `winslopr` anywhere)**:
    ```bash
+   npm link
+   ```
+4. **Run**:
+   ```bash
+   winslopr --doctor
+   # or directly:
    node index.js
    ```
 
 ---
 
-## ⚙️ CLI Options & "Yes to All"
-
-You can customize how the tool runs using flags:
+## ⚙️ CLI Options
 
 | Flag | Alias | Description |
 | :--- | :--- | :--- |
-| `--yes` | `-y` | **"Yes to All" mode.** Automatically accepts all update/install prompts. |
-| `--silent` | `-s` | **Non-interactive mode.** Skips the initial task selection menu, runs default checked tasks, and automatically applies **Smart-Throttling**. |
-| `--force` | `-f` | **Force mode.** Bypasses the Smart-Throttle intervals in silent mode and forces all selected tasks to run. |
-| `--no-throttle` | | **Disable throttling.** Disables the last-run check entirely for the session. |
-| `--info` | `-i` | **System Info mode.** Displays hardware and OS information and then exits. |
-| `--tasks` | `-t` | **Specific tasks or aliases.** Run only selected tasks or shorthand commands (e.g., `clean`, `cleanit`, `slop`, `update`, `dns`, `optimize`). Supports positional execution like `winslopr clean`. |
-| `--config` | `-c` | **Custom Configuration.** Path to a custom configuration JSON file. |
+| `--doctor` | | **Read-only Health Audit.** Scores OS, BSODs, Security, NVMe SMART, GPU/Ollama/Docker/WSL2, and DNS/NICs (no Admin required). |
+| `--json` | | **JSON Output.** Emits machine-readable JSON for `--doctor` (clean stdout). |
+| `--html [path]` | | **HTML Report.** Exports `--doctor` audit to a standalone HTML report (defaults to `winslopr-doctor-report.html`). |
+| `--dry-run` | | **Preview Mode.** Prints all planned commands, cleanup paths, and registry changes without modifying the system or state. |
+| `--restore [id]` | | **Registry Rollback.** Lists snapshots (`--restore` / `--restore list`) or restores a snapshot (`--restore latest` or `--restore <timestamp>`). |
+| `--silent` | `-s` | **Non-interactive mode.** Runs default checked tasks with Smart-Throttling enabled. |
+| `--yes` | `-y` | **"Yes to All" mode.** Automatically confirms prompts. |
+| `--force` | `-f` | **Force mode.** Bypasses Smart-Throttle intervals in silent mode. |
+| `--no-throttle` | | **Disable throttling.** Skips **both** reading and writing `%LOCALAPPDATA%\winslopr-state.json`. |
+| `--info` | `-i` | **System Info mode.** Displays hardware and OS information and exits (read-only). |
+| `--tasks` | `-t` | **Specific tasks or aliases.** Run selected tasks (e.g., `-t slop dns` or positional `winslopr clean`). Unknown task names warn and list valid choices. |
+| `--config` | `-c` | **Custom Configuration.** Path to a custom `winslopr.config.json` file. |
+| `--version` | `-v` | Print CLI version (`26.10.0`). |
 
-## ⚙️ Custom Configuration File
+### 💡 Examples
 
-Winslopr supports loading custom configuration files (named `winslopr.config.json`, `.winsloprrc.json`, or `.winsloprrc`) to change default task execution statuses and throttling intervals.
-
-Winslopr automatically searches for these files in:
-1. The **current working directory** where you run the tool.
-2. The **user home directory** (`%USERPROFILE%`).
-
-Alternatively, you can specify a custom path using the `--config` (or `-c`) flag:
+**1. Instant Read-Only Health Audit (Console, JSON, or HTML):**
 ```bash
-npx winslopr -c "C:\path\to\custom-config.json"
+npx github:radday5/system-check-cli --doctor
+npx github:radday5/system-check-cli --doctor --json
+npx github:radday5/system-check-cli --doctor --html ./health-report.html
 ```
 
-### Configuration Format
+**2. Preview Slop & Cutting-Edge Changes Safely (`--dry-run`):**
+```bash
+npx github:radday5/system-check-cli --dry-run -t slop cuttingEdge
+```
 
-Create a JSON file with the following structure. You can customize the `tasks` (enabled by default in interactive/silent mode) and `intervals` (throttle days):
+**3. Fully Automated Maintenance (Smart-Throttled):**
+```bash
+npx github:radday5/system-check-cli -s -y
+```
+
+**4. Dedicated "Clean-It" (Temp, Recycle Bin & Disk Cleanup):**
+```bash
+npx github:radday5/system-check-cli clean -s -y
+```
+
+**5. List or Restore Automatic Registry Backups:**
+```bash
+npx github:radday5/system-check-cli --restore
+npx github:radday5/system-check-cli --restore latest --dry-run
+npx github:radday5/system-check-cli --restore latest
+```
+
+---
+
+## ⚙️ Custom Configuration & Task Intervals
+
+Winslopr automatically searches for `winslopr.config.json`, `.winsloprrc.json`, or `.winsloprrc` in the current working directory and `%USERPROFILE%` (or via `-c <path>`):
 
 ```json
 {
@@ -104,98 +137,76 @@ Create a JSON file with the following structure. You can customize the `tasks` (
     "optimize": false
   },
   "intervals": {
-    "cleanup": 2,
-    "recyclebin": 2,
-    "winget": 5,
-    "choco": 5,
-    "cuttingEdge": 5,
-    "winUpdate": 14,
-    "network": 14,
-    "dism": 30,
-    "sfc": 30,
-    "diskcleanup": 30,
-    "wucleanup": 30,
-    "optimize": 30
+    "cleanup": 1,
+    "recyclebin": 1,
+    "winget": 3,
+    "choco": 3,
+    "cuttingEdge": 3,
+    "winUpdate": 7,
+    "network": 7,
+    "dism": 14,
+    "sfc": 14,
+    "diskcleanup": 14,
+    "wucleanup": 14,
+    "optimize": 14
   }
 }
 ```
 
-- **`tasks`**: Keys correspond to the task names. Set to `true` to enable by default, or `false` to disable.
-- **`intervals`**: The number of days to wait before running the task again in silent/non-interactive mode.
+### Task Keys & Shorthand Aliases
 
-
-### ⚡ Smart-Throttle Intervals
-
-When running in non-interactive/silent mode (such as at Windows Startup), Winslopr uses a persistent state file (`%LOCALAPPDATA%\winslopr-state.json`) to track when tasks last completed successfully. It skips heavy or disruptive tasks if they ran recently:
-
-| Task Key | Task Name | Runs At Most Once Every |
-| :--- | :--- | :--- |
-| `slop` | Remove Windows Slop | *Every run* (Instant) |
-| `hwInfo` | Gather Hardware & OS Information | *Every run* (Instant) |
-| `dns` | Flush DNS Cache | *Every run* (Instant) |
-| `cleanup` | Clean Temporary Files | 1 day |
-| `recyclebin` | Empty Recycle Bin | 1 day |
-| `winget` | Update Winget Software | 3 days |
-| `choco` | Update Chocolatey Software | 3 days |
-| `cuttingEdge` | Windows 11 Enhancements | 3 days |
-| `winUpdate` | Check & Install Windows Updates | 7 days |
-| `network` | Repair Network Stack & Reset Adapters | 7 days (prevents daily network drops) |
-| `dism` | Check DISM Health | 14 days |
-| `sfc` | Run System File Checker (SFC) | 14 days (prevents daily 15-minute scans) |
-| `diskcleanup` | Run Windows Disk Cleanup | 14 days |
-| `wucleanup` | Clean Windows Update Cache | 14 days |
-| `optimize` | Optimize All Fixed Drives (Trim/Defrag) | 14 days |
-
-### 💡 Pro Examples:
-
-**1. Fully Automated (The "Slop-Free" Mode):**
-Run all default tasks and apply every fix without any clicking or typing:
-```bash
-npx winslopr -s -y
-```
-
-**2. Dedicated "Clean-It" (Deep Temp & Storage Purge):**
-Purge temporary files, DirectX shader cache, Explorer thumbnail caches, Windows crash dumps, and empty the Recycle Bin directly:
-```bash
-npx winslopr clean -s -y
-# Or if installed globally:
-winslopr clean
-```
+| Task Key | Default Checked | Smart-Throttle | Shorthand Aliases |
+| :--- | :---: | :---: | :--- |
+| `slop` | Yes | Every run | `debloat` |
+| `hwInfo` | Yes | Every run | `info`, `sysinfo` |
+| `dns` | Yes | Every run | — |
+| `cleanup` | Yes | 1 day | `temp`, `clean` / `cleanit` / `clean-it` (bundle) |
+| `recyclebin` | Yes | 1 day | `trash`, `clean` (bundle) |
+| `winget` | Yes | 3 days | `update` / `updates` (bundle) |
+| `choco` | Yes | 3 days | `chocolatey`, `update` (bundle) |
+| `cuttingEdge` | Yes | 3 days | `tweaks`, `gaming` |
+| `winUpdate` | Yes | 7 days | `windowsupdate`, `update` (bundle) |
+| `network` | Yes | 7 days | `net` |
+| `dism` | Yes | 14 days | — |
+| `sfc` | Yes | 14 days | — |
+| `diskcleanup` | No | 14 days | `clean` (bundle) |
+| `wucleanup` | Yes | 14 days | — |
+| `optimize` | No | 14 days | `trim`, `defrag` |
 
 ---
 
 ## ⏰ Automated Startup (Task Scheduler)
 
-You can set up Winslopr to run silently in the background every time you log into Windows via Windows Task Scheduler (`WinsloprMaintenance`).
+Install or remove the `WinsloprMaintenance` Windows Scheduled Task (requires Administrator privileges):
 
-> **Note:** Installing the scheduled task requires **Administrator privileges**.
-
-### ➕ Enable Startup
-Run this command from your terminal:
 ```bash
 npm run startup:install
-```
-Or directly via PowerShell:
-```powershell
-powershell -ExecutionPolicy Bypass -File ./scripts/manage-startup.ps1 -Action install
-```
-
-### ➖ Disable Startup
-Run this command to remove the scheduled task:
-```bash
 npm run startup:uninstall
-```
-Or directly via PowerShell:
-```powershell
-powershell -ExecutionPolicy Bypass -File ./scripts/manage-startup.ps1 -Action uninstall
 ```
 
 ---
 
+## 🧪 Development & Testing
+
+```bash
+npm run check   # Node syntax checks across all modules
+npm test        # Run Node.js built-in test suite (node --test)
+```
+
+---
+
+## 🪙 Bonus Tool: `qflip/` (Quantum Coin Flipper)
+
+This repository also includes [`qflip/`](./qflip/README.md), a standalone Python CLI (`qflip/quantum_flip.py`) that performs single or batch coin flips using a local quantum statevector simulator (zero dependencies) or real IBM Quantum QPU hardware via Qiskit. See [`qflip/README.md`](./qflip/README.md) for usage.
+
+---
+
 ## 📋 Requirements
-- **Operating System**: Windows 10 or 11.
-- **Privileges**: **Administrator Rights**.
-- **Environment**: Node.js 20.0.0 or higher.
+
+- **OS**: Windows 10 or Windows 11 (24H2 / 25H2 / 26H2 supported)
+- **Privileges**: Administrator rights for maintenance/registry writes (not required for `--doctor`, `--info`, `--dry-run`, or listing `--restore` snapshots)
+- **Runtime**: Node.js 20.0.0 or higher
 
 ## 📄 License
-This project is licensed under the ISC License.
+
+ISC License.

@@ -5,7 +5,7 @@ import { writeLog } from './helpers.js';
 
 // Default tasks and their intervals
 export const DEFAULT_TASKS_CONFIG = {
-    slop: { name: 'Remove Windows Slop (AI, Telemetry, Bing)', checked: true, intervalDays: 0 },
+    slop: { name: 'Remove Windows Slop (AI, Telemetry, Bing, 25H2/26H2)', checked: true, intervalDays: 0 },
     hwInfo: { name: 'Gather Hardware & OS Information', checked: true, intervalDays: 0 },
     winUpdate: { name: 'Check & Install Windows Updates', checked: true, intervalDays: 7 },
     winget: { name: 'Update Winget Software', checked: true, intervalDays: 3 },
@@ -14,7 +14,7 @@ export const DEFAULT_TASKS_CONFIG = {
     sfc: { name: 'Run System File Checker (SFC)', checked: true, intervalDays: 14 },
     cleanup: { name: 'Clean Temporary Files', checked: true, intervalDays: 1 },
     recyclebin: { name: 'Empty Recycle Bin', checked: true, intervalDays: 1 },
-    cuttingEdge: { name: 'Cutting-Edge Windows 11 Enhancements (HAGS, Sudo, Xbox Mode)', checked: true, intervalDays: 3 },
+    cuttingEdge: { name: 'Cutting-Edge Windows 11 Enhancements (HAGS, Sudo, Game Mode, Context Menus)', checked: true, intervalDays: 3 },
     diskcleanup: { name: 'Run Windows Disk Cleanup (PowerShell)', checked: false, intervalDays: 14 },
     wucleanup: { name: 'Clean Windows Update Download Cache', checked: true, intervalDays: 14 },
     dns: { name: 'Flush DNS Cache', checked: true, intervalDays: 0 },

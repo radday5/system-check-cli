@@ -7,3 +7,6 @@ node_modules/
 # Ignore antigravitycli metadata
 .antigravitycli/
 
+# Ignore local system exports & generated reports
+adapter_props.csv
+winslopr-doctor-*.html

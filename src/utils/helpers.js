@@ -121,14 +121,23 @@ export async function runTask(title, task) {
     }
 }
 
+export async function isAdmin() {
+    try {
+        await runCommand('net', ['session']);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
 export async function checkAdmin() {
     const isInteractive = Boolean(process.stdout.isTTY);
     const spinner = ora({ text: 'Checking for Administrator privileges', isSilent: !isInteractive }).start();
-    try {
-        await runCommand('net', ['session']);
+    const elevated = await isAdmin();
+    if (elevated) {
         spinner.succeed(chalk.green('Running as Administrator: OK'));
         await writeLog('Running as Administrator: OK');
-    } catch (error) {
+    } else {
         spinner.fail(chalk.red('Administrator privileges check failed.'));
         console.error(chalk.red('ERROR: This script requires Administrator privileges!'));
         console.log(chalk.yellow('Please re-run your terminal (PowerShell, Command Prompt, etc.) as an Administrator.'));

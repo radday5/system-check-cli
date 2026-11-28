@@ -2,8 +2,16 @@ import chalk from 'chalk';
 import inquirer from 'inquirer';
 import { runCommand, runPowerShell, runTask, writeLog } from '../utils/helpers.js';
 
-export async function runNetworkRepair(argv) {
+export async function runNetworkRepair(argv = {}) {
     return runTask('Repairing Network Stack & Adapters', async () => {
+        if (argv.dryRun) {
+            console.log(chalk.cyan('  [DRY-RUN] Would run: netsh winsock reset, netsh int ip reset, netsh int ipv6 reset'));
+            console.log(chalk.cyan('  [DRY-RUN] Would run: ipconfig /flushdns, /release, /renew'));
+            console.log(chalk.cyan('  [DRY-RUN] Would disable EEE/ULP/GreenEthernet/LSO/FlowControl and optimize Interrupt Moderation on physical NICs'));
+            console.log(chalk.cyan('  [DRY-RUN] Would optionally restart physical network adapters'));
+            return { message: '[DRY-RUN] Network repair previewed (no network changes made).' };
+        }
+
         console.log(chalk.yellow('  Resetting Winsock and IP stack...'));
         const netshCommands = [
             ['winsock', 'reset'],
@@ -110,11 +118,10 @@ export async function runNetworkRepair(argv) {
                 type: 'confirm',
                 name: 'restart',
                 message: 'Do you want to restart all physical network adapters to apply changes? (Briefly drops connection)',
-                default: fixApplied // Default to true if we actually changed something
+                default: fixApplied
             }]);
             confirmRestart = response.restart;
         } else if (argv.yes && argv.silent && fixApplied) {
-            // In fully automated mode, only restart if we actually applied a fix
             confirmRestart = true;
         }
 

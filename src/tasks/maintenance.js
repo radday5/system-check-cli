@@ -1,8 +1,13 @@
 import chalk from 'chalk';
 import { runCommand, runPowerShell, runTask } from '../utils/helpers.js';
 
-export async function runDismCheck() {
+export async function runDismCheck(argv = {}) {
     return runTask('Checking DISM Health', async () => {
+        if (argv.dryRun) {
+            console.log(chalk.cyan('  [DRY-RUN] Would run: Dism.exe /Online /Cleanup-Image /CheckHealth (and /RestoreHealth if corruption is found)'));
+            return { message: '[DRY-RUN] DISM health check previewed.' };
+        }
+
         const { stdout } = await runCommand('Dism.exe', ['/Online', '/Cleanup-Image', '/CheckHealth']);
         console.log(chalk.gray('\n' + stdout.trim()));
         
@@ -16,8 +21,13 @@ export async function runDismCheck() {
     });
 }
 
-export async function runSfcScan() {
+export async function runSfcScan(argv = {}) {
     return runTask('Running System File Checker (sfc /scannow)', async () => {
+        if (argv.dryRun) {
+            console.log(chalk.cyan('  [DRY-RUN] Would run: sfc /scannow'));
+            return { message: '[DRY-RUN] System File Checker previewed.' };
+        }
+
         try {
             await runCommand('sfc', ['/scannow'], { stream: true });
         } catch (error) {
@@ -30,8 +40,13 @@ export async function runSfcScan() {
     });
 }
 
-export async function runDiskOptimization() {
+export async function runDiskOptimization(argv = {}) {
     return runTask('Optimizing All Fixed Drives (Trim/Defrag)', async () => {
+        if (argv.dryRun) {
+            console.log(chalk.cyan('  [DRY-RUN] Would run: defrag.exe <drive> /O /V across all fixed logical drives (TRIM for SSDs, Defrag for HDDs).'));
+            return { message: '[DRY-RUN] Drive optimization previewed.' };
+        }
+
         const script = `
             $drives = Get-CimInstance -ClassName Win32_LogicalDisk -Filter "DriveType=3"
             foreach ($drive in $drives) {

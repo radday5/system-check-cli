@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://radday5.github.io/system-check-cli/sitemap.xml
