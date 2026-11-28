@@ -17,7 +17,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "test": "node --test test",
     "check": "node --check index.js && node --check src/utils/cli.js && node --check src/utils/backup.js && node --check src/utils/config.js && node --check src/utils/helpers.js && node --check src/tasks/slop.js && node --check src/tasks/systemInfo.js && node --check src/tasks/updates.js && node --check src/tasks/cleanup.js && node --check src/tasks/cuttingEdge.js && node --check src/tasks/maintenance.js && node --check src/tasks/network.js && node --check src/tasks/doctor.js",
     "start:install": "npm run startup:install",
     "start:uninstall": "npm run startup:uninstall",
