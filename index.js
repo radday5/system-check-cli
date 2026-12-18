@@ -109,12 +109,18 @@ async function handleRestoreMode() {
         return;
     }
 
-    const result = await restoreSnapshot(target, { dryRun: false });
-    if (result.status === 'restored') {
-        console.log(chalk.bold.green(`\n✓ Restored ${result.restoredCount} registry backup file(s) from ${result.snapshot.timestamp}.`));
-        console.log(chalk.gray('A sign-out or reboot may be required for all Explorer/Policy changes to take effect.'));
-    } else {
-        console.log(chalk.yellow(`\nRestored ${result.restoredCount} file(s), ${result.failedCount} failed. Check log: ${logFile}`));
+    try {
+        const result = await restoreSnapshot(target, { dryRun: false });
+        if (result.status === 'restored') {
+            console.log(chalk.bold.green(`\n✓ Restored ${result.restoredCount} registry backup file(s) from ${result.snapshot.timestamp}.`));
+            console.log(chalk.gray('A sign-out or reboot may be required for all Explorer/Policy changes to take effect.'));
+        } else {
+            console.log(chalk.yellow(`\nRestored ${result.restoredCount} file(s), ${result.failedCount} failed. Check log: ${logFile}`));
+        }
+    } catch (err) {
+        console.error(chalk.red(`\n✗ Registry restore failed: ${err.message}`));
+        await writeLog(`Registry restore failed for "${target}": ${err.message}`, 'ERROR');
+        process.exit(1);
     }
 }
 

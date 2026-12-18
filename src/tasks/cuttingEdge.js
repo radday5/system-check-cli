@@ -145,7 +145,12 @@ export async function runCuttingEdgeEnhancements(argv = {}) {
     return runTask('Checking Cutting-Edge Windows Features', async () => {
         const { stdout } = await runPowerShell(CUTTING_EDGE_CHECK_SCRIPT);
         const jsonMatch = stdout.match(/\[[\s\S]*\]/);
-        const features = JSON.parse(jsonMatch ? jsonMatch[0] : stdout);
+        let features;
+        try {
+            features = JSON.parse(jsonMatch ? jsonMatch[0] : stdout);
+        } catch (err) {
+            throw new Error(`Failed to parse cutting-edge feature status JSON: ${err.message}`);
+        }
 
         console.log(chalk.bold.cyan('\n--- Cutting Edge Feature Status ---\n'));
         features.forEach((f) => {
@@ -200,11 +205,17 @@ export async function runCuttingEdgeEnhancements(argv = {}) {
                 console.log(chalk.yellow('\n  Enabling selected features...'));
                 for (const f of confirm) {
                     if (f.Registry) {
+                        const regPath = String(f.Registry).replace(/'/g, "''");
+                        const valName = String(f.ValueName).replace(/'/g, "''");
+                        const targetVal = Number(f.TargetValue);
+                        if (!Number.isInteger(targetVal)) {
+                            throw new Error(`Invalid TargetValue for ${f.Name}: ${f.TargetValue}`);
+                        }
                         const enableScript = `
-                            if (-not (Test-Path "${f.Registry}")) {
-                                New-Item -Path "${f.Registry}" -Force | Out-Null
+                            if (-not (Test-Path '${regPath}')) {
+                                New-Item -Path '${regPath}' -Force | Out-Null
                             }
-                            Set-ItemProperty -Path "${f.Registry}" -Name "${f.ValueName}" -Value ${f.TargetValue} -Type DWord -Force
+                            Set-ItemProperty -Path '${regPath}' -Name '${valName}' -Value ${targetVal} -Type DWord -Force
                         `;
                         await runPowerShell(enableScript);
                         console.log(chalk.green(`    [OK] ${f.Name} enabled.`));

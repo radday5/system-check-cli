@@ -304,26 +304,25 @@ async function checkWsl() {
 }
 
 async function checkDnsLatency(hosts = ['cloudflare.com', 'github.com']) {
-    const results = [];
-    for (const host of hosts) {
+    const results = await Promise.all(hosts.map(async (host) => {
         const start = performance.now();
         try {
             const res = await dns.lookup(host);
-            results.push({
+            return {
                 host,
                 ok: true,
                 address: res.address,
                 latencyMs: Number((performance.now() - start).toFixed(1)),
-            });
+            };
         } catch (err) {
-            results.push({
+            return {
                 host,
                 ok: false,
                 error: err.code || err.message,
                 latencyMs: null,
-            });
+            };
         }
-    }
+    }));
     const okTimes = results.filter((r) => r.ok && r.latencyMs !== null).map((r) => r.latencyMs);
     const avgLatencyMs = okTimes.length > 0
         ? Number((okTimes.reduce((a, b) => a + b, 0) / okTimes.length).toFixed(1))
@@ -507,7 +506,12 @@ export async function collectDoctorReport(version = '26.10.0') {
     if (!jsonMatch) {
         throw new Error('Failed to parse diagnostic JSON from PowerShell.');
     }
-    const raw = JSON.parse(jsonMatch[0]);
+    let raw;
+    try {
+        raw = JSON.parse(jsonMatch[0]);
+    } catch (err) {
+        throw new Error(`Malformed diagnostic JSON from PowerShell: ${err.message}`);
+    }
 
     const volumes = toArray(raw.Storage?.Volumes).map((v) => ({
         deviceID: v.DeviceID,

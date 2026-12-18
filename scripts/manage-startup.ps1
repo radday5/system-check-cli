@@ -20,10 +20,16 @@ if ($Action -eq "install") {
 
     $nodePath = (Get-Command node -ErrorAction SilentlyContinue).Source
     if (-not $nodePath) {
-        if (Test-Path "C:\Program Files\nodejs\node.exe") {
-            $nodePath = "C:\Program Files\nodejs\node.exe"
-        } else {
-            Write-Error "Node.js not found in PATH or standard installation directory. Please install Node.js."
+        $candidates = @(
+            "$env:ProgramFiles\nodejs\node.exe",
+            "${env:ProgramFiles(x86)}\nodejs\node.exe",
+            "$env:LOCALAPPDATA\Programs\nodejs\node.exe"
+        )
+        $nvmNode = Get-ChildItem -Path "$env:APPDATA\nvm\*\node.exe", "$env:ProgramData\nvm\*\node.exe" -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+        if ($nvmNode) { $candidates += $nvmNode }
+        $nodePath = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+        if (-not $nodePath) {
+            Write-Error "Node.js not found in PATH or standard installation directories. Please install Node.js."
             exit 1
         }
     }

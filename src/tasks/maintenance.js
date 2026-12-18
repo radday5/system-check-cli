@@ -58,5 +58,6 @@ export async function runDiskOptimization(argv = {}) {
         `;
         const { stdout } = await runPowerShell(script);
         console.log(chalk.gray('\n' + stdout.trim()));
+        return { message: 'All fixed drives optimized.' };
     });
 }
